@@ -1,1 +1,232 @@
 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little piece of my heart ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(145deg, #19050c, #650e25, #240711);
+  color: #fff0f3;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  color: #ff6688;
+  animation: float 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,190,205,0.3);
+  border-radius: 25px;
+  padding: 28px 20px;
+  margin: 22px 0;
+  box-shadow: 0 10px 35px #0005;
+}
+
+h1 {
+  color: #ffb4c5;
+  font-size: 32px;
+  direction: ltr;
+}
+
+h2 {
+  color: #ffb4c5;
+}
+
+p {
+  line-height: 2;
+  font-size: 17px;
+}
+
+input {
+  width: 90%;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  margin: 15px 0;
+  text-align: center;
+  font-size: 17px;
+}
+
+button {
+  background: #c52e55;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  background: #f04b75;
+}
+
+.hidden {
+  display: none;
+}
+
+.english {
+  direction: ltr;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.big-heart {
+  font-size: 65px;
+  animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+footer {
+  color: #ffb4c5;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section id="login" class="card">
+  <div class="big-heart">❤️</div>
+  <h1>A little piece of my heart</h1>
+  <p>في شيء صغير إلك... بس معناه كبير عندي.</p>
+  <p>هذا المكان إلك وحدك ❤️</p>
+
+  <input id="password" type="password"
+  placeholder="اكتب كلمة المرور">
+
+  <br>
+  <button onclick="unlock()">افتح مفاجأتك ❤️</button>
+  <p id="error" style="color:#ffb4c5"></p>
+</section>
+
+<div id="content" class="hidden">
+
+<section class="card">
+  <div class="big-heart">❤️</div>
+  <h1>A little piece of my heart</h1>
+  <h2>إلى أحمد...</h2>
+  <p>
+    مش كل الهدايا بتنحط بصندوق،
+    في هدايا بتكون عبارة عن مشاعر،
+    وذكريات، وكلام طالع من القلب.
+  </p>
+  <p class="english">Made with love, just for you.</p>
+</section>
+
+<section class="card">
+  <h2>🎂 Today is your day</h2>
+  <p>
+    كل سنة وإنت بخير يا أحمد،
+    يا رب تكون سنتك الجديدة مليانة خير
+    وراحة وفرح وأيام حلوة تليق فيك.
+  </p>
+</section>
+
+<section class="card">
+  <h2>💌 A little message</h2>
+  <p>
+    يمكن ما بعرف أرتب كل اللي بقلبي بكلمات،
+    بس بعرف إن وجود بعض الأشخاص
+    بيضيف للحياة معنى أجمل.
+  </p>
+  <p>
+    وإنت إلك مكانة حلوة ومميزة،
+    بتمنى تضل أيامك مليانة طمأنينة وفرح.
+  </p>
+</section>
+
+<section class="card">
+  <h2>✨ One last thing</h2>
+  <p>
+    أتمنى لما ترجع تفتح هالرابط،
+    تتذكر إن في حدا تمنى لك
+    كل الأشياء الحلوة من قلبه.
+  </p>
+  <div class="big-heart">❤️</div>
+  <p class="english">You deserve beautiful days.</p>
+</section>
+
+</div>
+
+<footer>
+  Made with love ❤️
+  <br>
+  A little piece of my heart
+</footer>
+
+</main>
+
+<script>
+// كلمة المرور: يمكنك تغييرها هنا
+const secretPassword = "1204";
+
+function unlock() {
+  const entered = document.getElementById("password").value;
+
+  if (entered === secretPassword) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").classList.remove("hidden");
+  } else {
+    document.getElementById("error").textContent =
+      "مش هي الكلمة... جرّب مرة ثانية ❤️";
+  }
+}
+
+// قلوب متحركة
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
