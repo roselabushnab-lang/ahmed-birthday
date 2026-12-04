@@ -1,232 +1,89 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A little piece of my heart ❤️</title>
-
+<title>A little piece of my heart</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: linear-gradient(145deg, #19050c, #650e25, #240711);
-  color: #fff0f3;
-  text-align: center;
-  min-height: 100vh;
-}
-
-.heart {
-  position: fixed;
-  bottom: -40px;
-  color: #ff6688;
-  animation: float 8s linear infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-main {
-  position: relative;
-  z-index: 1;
-  max-width: 650px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-.card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,190,205,0.3);
-  border-radius: 25px;
-  padding: 28px 20px;
-  margin: 22px 0;
-  box-shadow: 0 10px 35px #0005;
-}
-
-h1 {
-  color: #ffb4c5;
-  font-size: 32px;
-  direction: ltr;
-}
-
-h2 {
-  color: #ffb4c5;
-}
-
-p {
-  line-height: 2;
-  font-size: 17px;
-}
-
-input {
-  width: 90%;
-  padding: 15px;
-  border-radius: 12px;
-  border: none;
-  margin: 15px 0;
-  text-align: center;
-  font-size: 17px;
-}
-
-button {
-  background: #c52e55;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 13px 28px;
-  font-size: 16px;
-  cursor: pointer;
-  margin: 8px;
-}
-
-button:hover {
-  background: #f04b75;
-}
-
-.hidden {
-  display: none;
-}
-
-.english {
-  direction: ltr;
-  font-family: Georgia, serif;
-  font-style: italic;
-}
-
-.big-heart {
-  font-size: 65px;
-  animation: beat 1.5s infinite;
-}
-
-@keyframes beat {
-  50% { transform: scale(1.2); }
-}
-
-footer {
-  color: #ffb4c5;
-  padding: 25px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;text-align:center;background:linear-gradient(135deg,#17070c,#4b1022,#18080e);min-height:100vh}
+main{width:min(920px,92%);margin:auto;padding:28px 0 50px}
+.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0004}
+h1,h2{color:#ffd6df}
+p{line-height:1.9}
+input{padding:14px;border:0;border-radius:12px;width:min(260px,90%);font-size:17px;text-align:center}
+button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#35101d;font-size:17px;font-weight:bold;margin-top:12px}
+.hidden{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
+.gallery img{width:100%;height:210px;object-fit:cover;border-radius:15px;border:2px solid #ffffff35}
+iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
+.heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
-
 <body>
-
 <main>
-
-<section id="login" class="card">
-  <div class="big-heart">❤️</div>
-  <h1>A little piece of my heart</h1>
-  <p>في شيء صغير إلك... بس معناه كبير عندي.</p>
-  <p>هذا المكان إلك وحدك ❤️</p>
-
-  <input id="password" type="password"
-  placeholder="اكتب كلمة المرور">
-
-  <br>
-  <button onclick="unlock()">افتح مفاجأتك ❤️</button>
-  <p id="error" style="color:#ffb4c5"></p>
+<section class="card" id="login">
+<h1>إلى أحمد ❤️</h1>
+<p>في مفاجأة صغيرة مستنياك...</p>
+<input id="password" type="password" placeholder="اكتب كلمة السر">
+<br><button onclick="unlock()">افتح المفاجأة</button>
+<p id="error" style="color:#ffd0dc"></p>
 </section>
 
 <div id="content" class="hidden">
-
 <section class="card">
-  <div class="big-heart">❤️</div>
-  <h1>A little piece of my heart</h1>
-  <h2>إلى أحمد...</h2>
-  <p>
-    مش كل الهدايا بتنحط بصندوق،
-    في هدايا بتكون عبارة عن مشاعر،
-    وذكريات، وكلام طالع من القلب.
-  </p>
-  <p class="english">Made with love, just for you.</p>
+<h1>A little piece of my heart ❤️</h1>
+<p>كل سنة وإنت بخير يا أحمد، يا رب تكون سنتك الجديدة مليانة فرح وراحة وتحقيق لكل اللي بتتمناه.</p>
 </section>
 
 <section class="card">
-  <h2>🎂 Today is your day</h2>
-  <p>
-    كل سنة وإنت بخير يا أحمد،
-    يا رب تكون سنتك الجديدة مليانة خير
-    وراحة وفرح وأيام حلوة تليق فيك.
-  </p>
-</section>
-
-<section class="card">
-  <h2>💌 A little message</h2>
-  <p>
-    يمكن ما بعرف أرتب كل اللي بقلبي بكلمات،
-    بس بعرف إن وجود بعض الأشخاص
-    بيضيف للحياة معنى أجمل.
-  </p>
-  <p>
-    وإنت إلك مكانة حلوة ومميزة،
-    بتمنى تضل أيامك مليانة طمأنينة وفرح.
-  </p>
-</section>
-
-<section class="card">
-  <h2>✨ One last thing</h2>
-  <p>
-    أتمنى لما ترجع تفتح هالرابط،
-    تتذكر إن في حدا تمنى لك
-    كل الأشياء الحلوة من قلبه.
-  </p>
-  <div class="big-heart">❤️</div>
-  <p class="english">You deserve beautiful days.</p>
-</section>
-
+<h2>📸 ذكرياتنا</h2>
+<p>كل صورة إلها حكاية وذكرى حلوة.</p>
+<div class="gallery">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٢٩٤٩_Gallery.jpg" alt="ذكرى 1">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٢٩٥٣_Gallery.jpg" alt="ذكرى 2">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٠٠_Gallery.jpg" alt="ذكرى 3">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٠٤_Gallery.jpg" alt="ذكرى 4">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠١٢_Gallery.jpg" alt="ذكرى 5">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠١٦_Gallery.jpg" alt="ذكرى 6">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٢٠_Gallery.jpg" alt="ذكرى 7">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٣٦_Gallery.jpg" alt="ذكرى 8">
+<img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٥٠_Gallery.jpg" alt="ذكرى 9">
 </div>
+</section>
 
-<footer>
-  Made with love ❤️
-  <br>
-  A little piece of my heart
-</footer>
+<section class="card">
+<h2>🎵 أغنيتنا</h2>
+<p>خلي الأغنية تكون خلفية لهالذكرى الحلوة.</p>
+<iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs" title="YouTube music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<p style="font-size:13px">إذا الفيديو مش هو الأغنية المقصودة، ابعتيلي رابط الأغنية الصحيح وببدّله.</p>
+</section>
 
+<section class="card">
+<h2>💌 رسالة صغيرة</h2>
+<p>بتمنالك أيام حلوة تشبه قلبك، ونجاحات تفرحك، وراحة بال ما تفارقك. عيد ميلاد سعيد يا أحمد ❤️</p>
+</section>
+</div>
 </main>
-
 <script>
-// كلمة المرور: يمكنك تغييرها هنا
-const secretPassword = "03102026";
-
-function unlock() {
-  const entered = document.getElementById("password").value;
-
-  if (entered === secretPassword) {
-    document.getElementById("login").style.display = "none";
+function unlock(){
+  const entered=document.getElementById("password").value;
+  if(entered==="03102026"){
+    document.getElementById("login").classList.add("hidden");
     document.getElementById("content").classList.remove("hidden");
-  } else {
-    document.getElementById("error").textContent =
-      "مش هي الكلمة... جرّب مرة ثانية ❤️";
+  }else{
+    document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";
   }
 }
-
-// قلوب متحركة
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = "♥";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 25) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 6) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 11000);
-}
-
-setInterval(createHeart, 600);
+setInterval(()=>{
+ const h=document.createElement("span");
+ h.className="heart";h.textContent="❤";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(14+Math.random()*22)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},700);
 </script>
-
 </body>
-</html>
+  </html>
