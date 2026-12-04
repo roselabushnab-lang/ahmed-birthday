@@ -1,46 +1,27 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A little piece of my heart</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;text-align:center;background:linear-gradient(135deg,#17070c,#4b1022,#18080e);min-height:100vh}
-main{width:min(920px,92%);margin:auto;padding:28px 0 50px}
-.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0004}
-h1,h2{color:#ffd6df}
-p{line-height:1.9}
-input{padding:14px;border:0;border-radius:12px;width:min(260px,90%);font-size:17px;text-align:center}
-button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#35101d;font-size:17px;font-weight:bold;margin-top:12px}
-.hidden{display:none}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
-.gallery img{width:100%;height:210px;object-fit:cover;border-radius:15px;border:2px solid #ffffff35}
-iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
-.heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;text-align:center;background:linear-gradient(135deg,#17070c,#4b1022,#18080e);min-height:100vh}
+main{width:min(920px,92%);margin:auto;padding:28px 0 50px}.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0004}
+h1,h2{color:#ffd6df}p{line-height:1.9}input{padding:14px;border:0;border-radius:12px;width:min(260px,90%);font-size:17px;text-align:center}
+button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#35101d;font-size:17px;font-weight:bold;margin-top:12px}.hidden{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}.gallery img{width:100%;height:210px;object-fit:cover;border-radius:15px;border:2px solid #ffffff35}
+iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}.heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
 @keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-</style>
-</head>
-<body>
-<main>
+</style></head><body><main>
 <section class="card" id="login">
-<h1>إلى أحمد ❤️</h1>
-<p>في مفاجأة صغيرة مستنياك...</p>
-<input id="password" type="password" placeholder="اكتب كلمة السر">
-<br><button onclick="unlock()">افتح المفاجأة</button>
-<p id="error" style="color:#ffd0dc"></p>
+<h1>إلى أحمد ❤️</h1><p>قبل ما تفتح المفاجأة... اسمع هالأغنية 🎵</p>
+<iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs" title="YouTube music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<p>اضغط تشغيل الأغنية، وبعدها أدخل كلمة السر لفتح المفاجأة.</p>
+<input id="password" type="password" placeholder="اكتب كلمة السر"><br>
+<button onclick="unlock()">افتح المفاجأة</button><p id="error" style="color:#ffd0dc"></p>
 </section>
-
 <div id="content" class="hidden">
-<section class="card">
-<h1>A little piece of my heart ❤️</h1>
-<p>كل سنة وإنت بخير يا أحمد، يا رب تكون سنتك الجديدة مليانة فرح وراحة وتحقيق لكل اللي بتتمناه.</p>
-</section>
-
-<section class="card">
-<h2>📸 ذكرياتنا</h2>
-<p>كل صورة إلها حكاية وذكرى حلوة.</p>
-<div class="gallery">
+<section class="card"><h1>A little piece of my heart ❤️</h1><p>كل سنة وإنت بخير يا أحمد، يا رب تكون سنتك الجديدة مليانة فرح وراحة وتحقيق لكل اللي بتتمناه.</p></section>
+<section class="card"><h2>📸 ذكرياتنا</h2><p>كل صورة إلها حكاية وذكرى حلوة.</p><div class="gallery">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٢٩٤٩_Gallery.jpg" alt="ذكرى 1">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٢٩٥٣_Gallery.jpg" alt="ذكرى 2">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٠٠_Gallery.jpg" alt="ذكرى 3">
@@ -50,40 +31,12 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٢٠_Gallery.jpg" alt="ذكرى 7">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٣٦_Gallery.jpg" alt="ذكرى 8">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٥٠_Gallery.jpg" alt="ذكرى 9">
-</div>
-</section>
-
-<section class="card">
-<h2>🎵 أغنيتنا</h2>
-<p>خلي الأغنية تكون خلفية لهالذكرى الحلوة.</p>
-<iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs" title="YouTube music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<p style="font-size:13px">إذا الفيديو مش هو الأغنية المقصودة، ابعتيلي رابط الأغنية الصحيح وببدّله.</p>
-</section>
-
-<section class="card">
-<h2>💌 رسالة صغيرة</h2>
-<p>بتمنالك أيام حلوة تشبه قلبك، ونجاحات تفرحك، وراحة بال ما تفارقك. عيد ميلاد سعيد يا أحمد ❤️</p>
-</section>
-</div>
-</main>
+</div></section>
+<section class="card"><h2>💌 رسالة صغيرة</h2><p>بتمنالك أيام حلوة تشبه قلبك، ونجاحات تفرحك، وراحة بال ما تفارقك. عيد ميلاد سعيد يا أحمد ❤️</p></section>
+</div></main>
 <script>
-function unlock(){
-  const entered=document.getElementById("password").value;
-  if(entered==="03102026"){
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("content").classList.remove("hidden");
-  }else{
-    document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";
-  }
-}
-setInterval(()=>{
- const h=document.createElement("span");
- h.className="heart";h.textContent="❤";
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize=(14+Math.random()*22)+"px";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),8000);
-},700);
-</script>
-</body>
-  </html>
+function unlock(){const entered=document.getElementById("password").value;
+if(entered==="03102026"){document.getElementById("login").classList.add("hidden");document.getElementById("content").classList.remove("hidden");}
+else{document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";}}
+setInterval(()=>{const h=document.createElement("span");h.className="heart";h.textContent="❤";h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*22)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),8000);},700);
+</script></body></html>
