@@ -27,10 +27,9 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 .message{font-size:17px;white-space:normal;text-align:center}
 .last-line{color:var(--pink);font-weight:bold;font-size:19px;margin-top:22px}
 .note-box{background:#ffffff12;border-radius:16px;padding:18px;margin:14px auto;max-width:680px;line-height:2}
-.note-button{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:8px 5px;max-width:150px}
+.note-button{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:8px 5px;max-width:160px}
 .note-button button{margin:0 0 7px;padding:11px 13px;font-size:15px;min-height:54px}
-.page-stickers{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:0 auto 20px}
-.page-stickers img{width:76px;height:76px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 5px 9px #0006)}
+.note-sticker{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 5px 9px #0006)}
 .last-sticker,.surprise-sticker{width:100px;height:100px;object-fit:contain;margin:8px auto;display:block}
 .surprise-photo{display:block;width:min(100%,430px);max-height:680px;object-fit:contain;margin:18px auto;border-radius:16px;box-shadow:0 10px 28px #0006}
 .surprise-caption{font-size:22px;font-weight:bold;color:#ffe0e8;line-height:1.9}
@@ -47,7 +46,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 <body>
 <main>
 
-<!-- بوابة كلمة السر -->
 <section class="card" id="login">
   <h1>إلى أحمد ❤️</h1>
   <p>قبل ما تفتح المفاجأة… إلك هالمقطع اللي بحبه 💗</p>
@@ -59,17 +57,16 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   <p id="error" role="status" style="color:#ffd0dc"></p>
 </section>
 
-<!-- محتوى الموقع -->
 <div id="content" class="hidden">
   <section class="card" id="loveGate">
     <div id="questionOne">
-      <img class="surprise-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
+      <img class="surprise-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر">
       <h2>بتحبني؟ 🥺❤️</h2>
       <input id="loveAnswer" type="text" placeholder="اكتب جوابك هون..." autocomplete="off">
       <button type="button" id="sendLove">إرسال ❤️</button>
     </div>
     <div id="questionTwo" class="hidden">
-      <img class="surprise-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣٥_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
+      <img class="surprise-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣٥_WhatsApp.jpg" alt="ستيكر">
       <h2>معقول هيك بس؟ 😂❤️</h2>
       <p>يعني كلمة آه وبس؟ 🙈</p>
       <input id="moreAnswer" type="text" placeholder="طيب احكي كمان..." autocomplete="off">
@@ -86,13 +83,25 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <div style="font-size:64px" aria-hidden="true">🎀❤️</div>
     <p class="surprise-caption">هاي إلك باتمانييي كتكوتييييي ❤️</p>
     <p>مفاجأة صغيرة مخصوص إلك</p>
-    <button type="button" id="playSurpriseSong">شغّلها 🎶</button>
+    <button type="button" id="showSickPhotos">شايف منظري وأنا عيانة؟ 😂🥺🙈❤️</button>
+    <div id="sickPhotos" class="hidden">
+      <img class="surprise-photo" src="rosol-sick-1.jpg" alt="صورة رسل">
+      <img class="surprise-photo" src="rosol-sick-2.jpg" alt="صورة رسل">
+    </div>
+    <button type="button" id="showKiss">بوسة إلك يا كتكوتي 😘</button>
+    <div id="kissReveal" class="hidden">
+      <p class="surprise-caption">بوسة إلك وإنت كمان، حتى وأنا عيانة ما نسيتك 🤭🙈❤️</p>
+      <img class="surprise-photo" src="kiss.jpg" alt="صورة البوسة">
+    </div>
+    <button type="button" id="playSurpriseSong">كمّل المفاجأة 🎶</button>
   </section>
 
   <section class="card hidden" id="songSurprise">
-    <h2>يا طبطب ❤️</h2>
+    <h2>جنب حبيبي ❤️</h2>
     <p>أغنية صغيرة للمفاجأة 🎵</p>
-    <iframe src="https://www.youtube.com/embed/6fCBSQjpH8U" title="يا طبطب - نانسي عجرم" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <p>اضغط لفتح الأغنية على يوتيوب:</p>
+    <a href="https://www.youtube.com/results?search_query=عمرو+دياب+جنب+حبيبي" target="_blank" rel="noopener" style="color:#ffe0e8">افتح أغنية جنب حبيبي – عمرو دياب</a>
+    <p class="small">حذفت «يا طبطب» من الموقع نهائيًا.</p>
     <button type="button" id="enterSite">كمّل المفاجأة ❤️</button>
   </section>
 
@@ -147,37 +156,59 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   </section>
 
   <section class="card">
-    <h2>في إشي بديك تطمّن عليه… 🤍</h2>
-    <div class="message">
+    <h2>رسائل صغيرة إلك… 💌</h2>
+    <p>كل رسالة إلها زرها، افتح اللي بدك إياه ❤️</p>
+    <div class="note-button">
+      <button type="button" data-note="reassurance">رسالة تطمّن قلبك 🤍</button>
+      <img class="note-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٤٠_WhatsApp.jpg" alt="ستيكر">
+    </div>
+    <div class="note-button">
+      <button type="button" data-note="pride">قديش أنا فخورة فيك؟ 🥹❤️</button>
+      <img class="note-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٢٤_WhatsApp.jpg" alt="ستيكر">
+    </div>
+    <div id="reassurance" class="note-box hidden message">
+      <h3>في إشي بديك تطمّن عليه… 🤍</h3>
       <p>أحمد، بدي أحكيلك شغلة من قلبي، وبتمنى تضل متذكرها دايمًا… ❤️</p>
       <p>عمري ما بديك تشك بنظرتي إلك، ولا تفكر إن أي ظرف أو اختلاف ممكن يغيّر مكانتك عندي. أنا شايفة فيك أشياء يمكن مش دايمًا بعرف أوصفها، وبقدّر كثير حرصك علينا وعلى علاقتنا، وبحب إنك بتفكر برضا ربنا قبل أي إشي، وإنك بتحاول تخلّي كل إشي بينا بالحدود اللي ترضيه.</p>
       <p>يمكن أكثر إشي بطمّن قلبي إني بحس إنك مش بتتعامل مع مشاعرنا باستهتار، وإنك حريص على اللي بينا، وعلى صورتي عندك وصورتك عندي. وأنا بديك تعرف إني بقدّر هالشي، وبحترمه، وبثق فيك وبنيّتك.</p>
       <p>مش مطلوب منك تكون مثالي، ولا إنك ما تغلط أبدًا، إحنا بشر وبنتعلم، بس اللي بهمني يضل بينا الصدق والاحترام والخوف من ربنا، ونضل نختار الصح حتى لو كان أصعب.</p>
       <p>وبديك تكون مطمّن من ناحيتي، أنا مش شايفة فيك مجرد لحظات حلوة، أنا شايفة إنسان إله مكانة كبيرة عندي، وبحترم تفكيره وحرصه ومواقفه. وبإذن الله تضل نظرتي إلك مليانة تقدير وثقة، ونضل دايمًا سبب خير وراحة لبعض. ❤️</p>
     </div>
+    <div id="pride" class="note-box hidden message">
+      <h3>قديش أنا فخورة فيك؟ 🥹❤️</h3>
+      <p>يا كتكوتي ويا معضّل ويا أمززز زلمة! 🤭❤️</p>
+      <p>بدي تعرف إنّي فخورة فيك، مش بس بالإنجازات اللي بتعملها، حتى بمحاولاتك وتعبك وسعيك وكل خطوة بتخطوها.</p>
+      <p>أنا شايفة قديش بتتعب، وقديش بتحاول، وقديش عندك طموح، وبدي إياك تعرف إني معك وبشجعك وبآمن فيك، بأيامك الحلوة والصعبة.</p>
+      <p>مش لازم تكون قوي طول الوقت، ومش لازم تنجز كل إشي حتى أكون فخورة فيك. إنت إنت، وهذا لحاله إشي بعتز فيه.</p>
+      <p>يا زلمتي ويا حبيبي ويا كتكوتي، الله يفتحها بوجهك ويكتبلك من الخير أضعاف اللي بتتمناه، ويخليني أشوفك مبسوط ومحقق كل اللي بقلبك.</p>
+      <p>بحب أشوفك بتكبر وبتنجح، وبضل أشجعك من قلبي. ❤️🥹</p>
+    </div>
   </section>
 
   <section class="card">
     <h2>ولسّه في حكي إلك… 💌</h2>
     <p>اختار زر وافتح رسالة صغيرة ❤️</p>
-    <div class="note-button"><button type="button" data-note="note1">صباح الخير ☀️</button><span>🌷</span></div>
-    <div class="note-button"><button type="button" data-note="note2">وقت التعب 🤍</button><span>🧸</span></div>
-    <div class="note-button"><button type="button" data-note="note3">دعوة إلك 🤲</button><span>✨</span></div>
-    <div class="note-button"><button type="button" data-note="note4">آخر حكي ❤️</button><span>💗</span></div>
+    <div class="note-button">
+      <button type="button" data-note="note1">صباح الخير ☀️</button>
+      <img class="note-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٣٩_WhatsApp.jpg" alt="ستيكر">
+    </div>
+    <div class="note-button">
+      <button type="button" data-note="note2">وقت التعب 🤍</button>
+      <img class="note-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦٠٠_WhatsApp.jpg" alt="ستيكر">
+    </div>
+    <div class="note-button">
+      <button type="button" data-note="note3">دعوة إلك 🤲</button>
+      <img class="note-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦١٩_WhatsApp.jpg" alt="ستيكر">
+    </div>
+    <div class="note-button">
+      <button type="button" data-note="note4">آخر حكي ❤️</button>
+      <span class="note-sticker" style="font-size:45px;line-height:68px">💗</span>
+    </div>
     <div id="note1" class="note-box hidden">صباحك راحة ورضا، يا رب يومك يكون خفيف على قلبك، وتلاقي فيه أشياء حلوة تفرّحك. ☀️❤️</div>
     <div id="note2" class="note-box hidden">إذا كان يومك طويل أو متعب، تذكّر إنك مش مطالب تكون قوي طول الوقت. خذ نفس، وارتاح، وربنا يهوّن عليك كل صعب. 🤍</div>
     <div id="note3" class="note-box hidden">يا رب احفظ أحمد، وطمّن قلبه، ويسّر طريقه، وافتحها بوجهه من أوسع أبواب الخير، وارزقه راحة البال والتوفيق والفرح. آمين. 🤲</div>
     <div id="note4" class="note-box hidden">مهما كان في كلام كثير، بضل أهم إشي عندي إنك تكون بخير، وإنه يضل بينا الاحترام والصدق والنية الطيبة. ❤️</div>
-    <hr>
-    <div class="page-stickers" aria-label="ستيكرات">
-      <img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٤٠_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
-      <img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٢٤_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
-      <img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٣٩_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
-      <img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦٠٠_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
-      <img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦١٩_WhatsApp.jpg" alt="ستيكر" onerror="this.style.display='none'">
-      <img src="IMG_20261205_071105_036.webp" alt="ستيكر متحرك" onerror="this.style.display='none'">
-    </div>
-    <img class="last-sticker" src="IMG_20261205_071105_036.webp" alt="ستيكر أخير" onerror="this.style.display='none'">
+    <img class="last-sticker" src="IMG_20261205_071105_036.webp" alt="ستيكر أخير">
     <p class="last-line">كل سنة وإنت بخير يا أحمد ❤️</p>
   </section>
 </div>
@@ -208,9 +239,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   $("password").addEventListener("keydown", e => { if(e.key === "Enter") unlock(); });
 
   $("sendLove").addEventListener("click", () => {
-    if (!$("loveAnswer").value.trim()) {
-      $("loveAnswer").value = "آه ❤️";
-    }
+    if (!$("loveAnswer").value.trim()) $("loveAnswer").value = "آه ❤️";
     $("questionOne").classList.add("hidden");
     $("questionTwo").classList.remove("hidden");
   });
@@ -222,6 +251,13 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     $("loveGate").classList.add("hidden");
     $("photoSurprise").classList.remove("hidden");
     $("photoSurprise").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  $("showSickPhotos").addEventListener("click", () => {
+    $("sickPhotos").classList.toggle("hidden");
+  });
+  $("showKiss").addEventListener("click", () => {
+    $("kissReveal").classList.toggle("hidden");
+    if (!$("kissReveal").classList.contains("hidden")) $("kissReveal").scrollIntoView({behavior:"smooth",block:"center"});
   });
   $("playSurpriseSong").addEventListener("click", () => {
     $("photoSurprise").classList.add("hidden");
@@ -256,7 +292,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     setTimeout(() => heart.remove(), 8000);
   }, 850);
 
-  // الصور التي لا تكون موجودة في المستودع تُخفى بدل إظهار رمز صورة مكسورة.
   document.querySelectorAll("img").forEach(img => {
     img.addEventListener("error", () => img.style.display = "none");
   });
