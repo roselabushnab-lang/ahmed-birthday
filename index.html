@@ -25,16 +25,18 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 .last-line{color:#ffd6df;font-weight:bold;font-size:19px;margin-top:22px}
 .welcome-text{font-size:21px;color:#ffe0e8;font-weight:bold;line-height:2.1}
 .note-box{background:#ffffff12;border-radius:16px;padding:18px;margin-top:18px}
-.note-stickers{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 12px}
-.note-stickers img{width:66px;height:66px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 4px 7px #0005)}
+.page-stickers{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:0 auto 20px}
+.page-stickers img{width:88px;height:88px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 5px 9px #0006);animation:stickerPop .65s ease both}
+.page-stickers img:nth-child(2){animation-delay:.15s}
+@keyframes stickerPop{from{opacity:0;transform:translateY(12px) scale(.65)}to{opacity:1;transform:translateY(0) scale(1)}}
 .note-button{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:8px 5px;max-width:150px}
 .note-button button{margin:0 0 7px;padding:11px 13px;font-size:15px;min-height:54px}
 .last-sticker{width:105px;height:105px;object-fit:contain;border-radius:16px;filter:drop-shadow(0 7px 12px #0007);animation:stickerBounce 1.5s ease-in-out infinite}
 @keyframes stickerBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 .heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
 @keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-@media(max-width:520px){.card{padding:18px 12px}.note-button{max-width:46%;}.note-stickers img{width:58px;height:58px}.welcome-text{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.gallery img{opacity:1;animation:none}.heart,.last-sticker{animation:none}}
+@media(max-width:520px){.card{padding:18px 12px}.note-button{max-width:46%}.page-stickers img{width:76px;height:76px}.welcome-text{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.gallery img{opacity:1;animation:none}.heart,.last-sticker,.page-stickers img{animation:none}}
 </style>
 </head>
 <body>
@@ -52,6 +54,10 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 
 <div id="content" class="hidden">
 <section class="card" id="welcome">
+<div class="page-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر صباح الخير">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣٥_WhatsApp.jpg" alt="ستيكر صباح الخير">
+</div>
 <h1>A little piece of my heart ❤️</h1>
 <p class="welcome-text">يا صباح الدلع على زلمي الحلو، يا روحي ويا عيوني ويا أحلى معضّل بالدنيا، يا مدلّلي إنتتت 😂🫂❤️ حبيبتك بتحبككك! 💗</p>
 <p>صباحك حب وفرح يا أحمد… واخترتلك «خليك معايا» عشان تبدأ يومك بأحلى إحساس 🎵</p>
@@ -61,6 +67,10 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 </section>
 
 <section class="card hidden" id="hugSection">
+<div class="page-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٤٠_WhatsApp.jpg" alt="ستيكر">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٢٤_WhatsApp.jpg" alt="ستيكر">
+</div>
 <h2>تعال خذ حضن بالكلام 🫂</h2>
 <div class="tiktok-videos">
 <iframe src="https://www.tiktok.com/player/v1/7696472209396731156?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="TikTok hug video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -70,6 +80,10 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 </section>
 
 <section class="card hidden" id="secondVideoSection">
+<div class="page-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٣٩_WhatsApp.jpg" alt="ستيكر">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦٠٠_WhatsApp.jpg" alt="ستيكر">
+</div>
 <h2>كلام من القلب ❤️</h2>
 <div class="tiktok-videos">
 <iframe src="https://www.tiktok.com/player/v1/7694015819071851796?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="TikTok romantic video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -78,6 +92,10 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 </section>
 
 <section class="card hidden" id="songSection">
+<div class="page-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦١٩_WhatsApp.jpg" alt="ستيكر">
+<img src="IMG_20261205_071105_036.webp" alt="ستيكر">
+</div>
 <h2>أنا ابنك يوم وحبيبك يوم… ❤️</h2>
 <p>مقطع «كلام» اللي اخترته إلك 🎵</p>
 <iframe src="https://www.youtube.com/embed/UF7uTLLgtlw" title="كلام" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -87,7 +105,7 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <section class="card hidden" id="lastSection">
 <h2>وهاي آخر وحدة… 🙈💗</h2>
 <p>ضحكة صغيرة عشان أختم مفاجأتك بأحلى شي.</p>
-<img class="last-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر متحرك بتأثير لطيف">
+<img class="last-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر بتأثير لطيف">
 </section>
 
 <section class="card">
@@ -121,39 +139,10 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <section class="card">
 <h2>ولسّه في حكي إلك… 💗</h2>
 <p>في كلمات صغيرة حبيت أتركها إلك، افتح كل واحدة بوقتها.</p>
-
-<div class="note-button">
-<button onclick="showNote('morning')">☀️ رسالة صباحية</button>
-<div class="note-stickers">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣٥_WhatsApp.jpg" alt="ستيكر">
-</div>
-</div>
-
-<div class="note-button">
-<button onclick="showNote('miss')">♡ افتح لما تشتاق</button>
-<div class="note-stickers">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٤٠_WhatsApp.jpg" alt="ستيكر">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٢٤_WhatsApp.jpg" alt="ستيكر">
-</div>
-</div>
-
-<div class="note-button">
-<button onclick="showNote('unsaid')">💗 في حكي ما انحكالك</button>
-<div class="note-stickers">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٣٩_WhatsApp.jpg" alt="ستيكر">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦٠٠_WhatsApp.jpg" alt="ستيكر">
-</div>
-</div>
-
-<div class="note-button">
-<button onclick="showNote('wish')">🌙 أمنيتي إلك</button>
-<div class="note-stickers">
-<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦١٩_WhatsApp.jpg" alt="ستيكر">
-<img src="IMG_20261205_071105_036.webp" alt="ستيكر">
-</div>
-</div>
-
+<div class="note-button"><button onclick="showNote('morning')">☀️ رسالة صباحية</button></div>
+<div class="note-button"><button onclick="showNote('miss')">♡ افتح لما تشتاق</button></div>
+<div class="note-button"><button onclick="showNote('unsaid')">💗 في حكي ما انحكالك</button></div>
+<div class="note-button"><button onclick="showNote('wish')">🌙 أمنيتي إلك</button></div>
 <div id="note" class="note-box message hidden" style="margin-top:20px"></div>
 </section>
 </div>
@@ -166,7 +155,6 @@ miss: "إذا اشتقت، تذكّر إن في حدا بتمنالك الخير
 unsaid: "يمكن مش دايمًا بعرف أرتّب كل اللي بقلبي بالكلام، بس بدي تعرف إنك شخص غالي، وإن تفاصيلك الصغيرة بتفرق، وإنّي بتمنى أكون سبب راحة وفرحة إلك مثل ما وجودك بضيف لحياتي أشياء حلوة. مش لازم يكون في مناسبة عشان أحكيلك هالحكي.",
 wish: "أمنيتي إلك إنك توصل لكل حلم بتسعى إله، وتشوف تعبك وهو بصير نجاح، وتضل قوي من غير ما تنسى ترتاح، وتلاقي أيام بتعوضك عن كل يوم كان صعب. يا رب تضل بخير، وتكون أيامك الجاية أحنّ وأجمل. 🌷"
 };
-
 function unlock(){
   const entered=document.getElementById("password").value;
   if(entered==="03102026"){
