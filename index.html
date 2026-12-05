@@ -27,6 +27,7 @@ button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#3
 .gallery img:nth-child(9){animation-delay:2.1s}
 @keyframes photoIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
+.tiktok-videos{display:flex;flex-direction:column;align-items:center;gap:24px}.tiktok-videos iframe{width:min(325px,100%);height:578px;aspect-ratio:auto;max-width:100%;border-radius:18px}
 .message{white-space:normal;text-align:center;font-size:17px}
 .last-line{color:#ffd6df;font-weight:bold;font-size:19px;margin-top:22px}
 .heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
@@ -68,6 +69,16 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 </div>
 </section>
 
+
+<section class="card">
+<h2>🎞️ لحظات حلوة</h2>
+<p>فيديوهين اخترتهم عشان يضلّوا جزء من المفاجأة ❤️</p>
+<div class="tiktok-videos">
+<iframe src="https://www.tiktok.com/player/v1/7696472209396731156?music_info=1&description=1&autoplay=1&muted=1&embed_from=embed_page" title="TikTok video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+<iframe src="https://www.tiktok.com/player/v1/7694015819071851796?music_info=1&description=1&autoplay=1&muted=1&embed_from=embed_page" title="TikTok video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+</section>
+
 <section class="card">
 <h2>💌 رسالة من القلب</h2>
 <div class="message">
@@ -79,9 +90,30 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <p class="last-line">وأمنيتي بكل سنة جديدة إلك، إنك تضل بخير… وإنه نضل نحتفل بأيامنا الحلوة سوا. 🩷</p>
 </div>
 </section>
+
+<section class="card">
+<h2>ولسّه في حكي إلك… 💗</h2>
+<p>في كلمات صغيرة حبيت أتركها إلك، افتح كل واحدة بوقتها.</p>
+<button onclick="showNote('morning')">☀️ رسالة صباحية</button>
+<button onclick="showNote('miss')">♡ افتح لما تشتاق</button>
+<button onclick="showNote('unsaid')">💗 في حكي ما انحكالك</button>
+<button onclick="showNote('wish')">🌙 أمنيتي إلك</button>
+<div id="note" class="message hidden" style="margin-top:20px"></div>
+</section>
 </div>
 </main>
 <script>
+const notes = {
+ morning: "صباح الخير يا أحمد ❤️ يا رب تصحى وقلبك مرتاح، ويكون يومك خفيف وحلو، وتلاقي فيه سبب جديد تبتسم عشانه. حبيت أتركلك هون كلمة حلوة تسبق يومك: وجودك بالدنيا إله مكانة كبيرة بقلبي، وبتمنالك كل الخير اللي بتستحقه.",
+ miss: "إذا اشتقت، تذكّر إن في حدا بتمنالك الخير من قلبه، وبتفرح لفرحك وبتدعي تشوفك دايمًا مرتاح ومبسوط. يمكن المسافات أو الانشغال ياخدوا من وقتنا، بس الذكريات الحلوة بتضل قريبة. ❤️",
+ unsaid: "يمكن مش دايمًا بعرف أرتّب كل اللي بقلبي بالكلام، بس بدي تعرف إنك شخص غالي، وإن تفاصيلك الصغيرة بتفرق، وإنّي بتمنى أكون سبب راحة وفرحة إلك مثل ما وجودك بضيف لحياتي أشياء حلوة. مش لازم يكون في مناسبة عشان أحكيلك هالحكي.",
+ wish: "أمنيتي إلك إنك توصل لكل حلم بتسعى إله، وتشوف تعبك وهو بصير نجاح، وتضل قوي من غير ما تنسى ترتاح، وتلاقي أيام بتعوضك عن كل يوم كان صعب. يا رب تضل بخير، وتكون أيامك الجاية أحنّ وأجمل. 🌷"
+};
+function showNote(which){
+ const note=document.getElementById("note");
+ note.textContent=notes[which];
+ note.classList.remove("hidden");
+}
 function unlock(){
   const entered=document.getElementById("password").value;
   if(entered==="03102026"){
