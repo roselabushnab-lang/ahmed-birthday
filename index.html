@@ -19,16 +19,22 @@ button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#3
 .gallery img:nth-child(1){animation-delay:.1s}.gallery img:nth-child(2){animation-delay:.35s}.gallery img:nth-child(3){animation-delay:.6s}.gallery img:nth-child(4){animation-delay:.85s}.gallery img:nth-child(5){animation-delay:1.1s}.gallery img:nth-child(6){animation-delay:1.35s}.gallery img:nth-child(7){animation-delay:1.6s}.gallery img:nth-child(8){animation-delay:1.85s}.gallery img:nth-child(9){animation-delay:2.1s}
 @keyframes photoIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
-.tiktok-videos{display:flex;flex-direction:column;align-items:center;gap:24px}.tiktok-videos iframe{width:min(325px,100%);height:578px;aspect-ratio:auto;max-width:100%;border-radius:18px}
+.tiktok-videos{display:flex;flex-direction:column;align-items:center;gap:24px}
+.tiktok-videos iframe{width:min(325px,100%);height:578px;aspect-ratio:auto;max-width:100%;border-radius:18px}
 .message{white-space:normal;text-align:center;font-size:17px}
 .last-line{color:#ffd6df;font-weight:bold;font-size:19px;margin-top:22px}
 .welcome-text{font-size:21px;color:#ffe0e8;font-weight:bold;line-height:2.1}
-.stickers{font-size:34px;letter-spacing:8px;margin:16px 0}
 .note-box{background:#ffffff12;border-radius:16px;padding:18px;margin-top:18px}
-.sticker-placeholder{border:1px dashed #ffd6df88;border-radius:16px;padding:22px;margin:18px auto;max-width:300px;color:#ffd6df}
+.note-stickers{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 12px}
+.note-stickers img{width:66px;height:66px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 4px 7px #0005)}
+.note-button{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:8px 5px;max-width:150px}
+.note-button button{margin:0 0 7px;padding:11px 13px;font-size:15px;min-height:54px}
+.last-sticker{width:105px;height:105px;object-fit:contain;border-radius:16px;filter:drop-shadow(0 7px 12px #0007);animation:stickerBounce 1.5s ease-in-out infinite}
+@keyframes stickerBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 .heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
 @keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.gallery img{opacity:1;animation:none}.heart{display:none}}
+@media(max-width:520px){.card{padding:18px 12px}.note-button{max-width:46%;}.note-stickers img{width:58px;height:58px}.welcome-text{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.gallery img{opacity:1;animation:none}.heart,.last-sticker{animation:none}}
 </style>
 </head>
 <body>
@@ -45,9 +51,8 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <section class="card" id="welcome">
 <h1>A little piece of my heart ❤️</h1>
 <p class="welcome-text">يا صباح الدلع على زلمي الحلو، يا روحي ويا عيوني ويا أحلى معضّل بالدنيا، يا مدلّلي إنتتت 😂🫂❤️ حبيبتك بتحبككك! 💗</p>
-<div class="stickers">🥹 💗 🫂</div>
 <p>صباحك حب وفرح يا أحمد… واخترتلك «خليك معايا» عشان تبدأ يومك بأحلى إحساس 🎵</p>
-<iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs" title="عمرو دياب - خليك معايا" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/zRiNMrBR0BU" title="عمرو دياب - خليك معايا" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <p>اضغط تشغيل الأغنية، وبعدها افتح المفاجآت وحدة وحدة ❤️</p>
 <button onclick="reveal('hugSection')">افتح لو مشتاق 🫂</button>
 </section>
@@ -57,8 +62,7 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <div class="tiktok-videos">
 <iframe src="https://www.tiktok.com/player/v1/7696472209396731156?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="TikTok hug video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
-<div class="note-box message">لو كنت جنبك هلأ، كان أول إشي بدي أعمله إني أطمن عليك، وأعطيك حضن طويل، وأحكيلك إنك غالي وإنه بتمنالك كل الخير بالدنيا. 🫂❤️</div>
-<div class="stickers">🫂 💞 🥺</div>
+<div class="note-box message">لو كنت جنبك هلأ، كان نفسي أشاركك هاللحظة الحلوة، وأعطيك حضن كبير، وأحكيلك قديش وجودك بضيف لأيامي فرحة حلوة. بتمنالك أيام تشبه قلبك، مليانة راحة وضحكات وأشياء حلوة. 🫂❤️</div>
 <button onclick="reveal('secondVideoSection')">في حاجة تانية لازم تشوفها… ❤️</button>
 </section>
 
@@ -80,7 +84,7 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <section class="card hidden" id="lastSection">
 <h2>وهاي آخر وحدة… 🙈💗</h2>
 <p>ضحكة صغيرة عشان أختم مفاجأتك بأحلى شي.</p>
-<div class="sticker-placeholder" id="lastSticker">مكان الستيكر المتحرك الأخير 💗<br>رح نضيف GIF الطفل هون لما يكون جاهز</div>
+<img class="last-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر متحرك بتأثير لطيف">
 </section>
 
 <section class="card">
@@ -114,48 +118,80 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <section class="card">
 <h2>ولسّه في حكي إلك… 💗</h2>
 <p>في كلمات صغيرة حبيت أتركها إلك، افتح كل واحدة بوقتها.</p>
+
+<div class="note-button">
 <button onclick="showNote('morning')">☀️ رسالة صباحية</button>
+<div class="note-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣٥_WhatsApp.jpg" alt="ستيكر">
+</div>
+</div>
+
+<div class="note-button">
 <button onclick="showNote('miss')">♡ افتح لما تشتاق</button>
+<div class="note-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٤٠_WhatsApp.jpg" alt="ستيكر">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٢٤_WhatsApp.jpg" alt="ستيكر">
+</div>
+</div>
+
+<div class="note-button">
 <button onclick="showNote('unsaid')">💗 في حكي ما انحكالك</button>
+<div class="note-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٥٣٩_WhatsApp.jpg" alt="ستيكر">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦٠٠_WhatsApp.jpg" alt="ستيكر">
+</div>
+</div>
+
+<div class="note-button">
 <button onclick="showNote('wish')">🌙 أمنيتي إلك</button>
-<div id="note" class="message hidden" style="margin-top:20px"></div>
+<div class="note-stickers">
+<img src="Screenshot_٢٠٢٦١٢٠٥_٠٧٤٦١٩_WhatsApp.jpg" alt="ستيكر">
+<img src="IMG_20261205_071105_036.webp" alt="ستيكر">
+</div>
+</div>
+
+<div id="note" class="note-box message hidden" style="margin-top:20px"></div>
 </section>
 </div>
 </main>
+
 <script>
 const notes = {
- morning: "صباح الخير يا أحمد ❤️ يا رب تصحى وقلبك مرتاح، ويكون يومك خفيف وحلو، وتلاقي فيه سبب جديد تبتسم عشانه. حبيت أتركلك هون كلمة حلوة تسبق يومك: وجودك بالدنيا إله مكانة كبيرة بقلبي، وبتمنالك كل الخير اللي بتستحقه.",
- miss: "إذا اشتقت، تذكّر إن في حدا بتمنالك الخير من قلبه، وبتفرح لفرحك وبتدعي تشوفك دايمًا مرتاح ومبسوط. يمكن المسافات أو الانشغال ياخدوا من وقتنا، بس الذكريات الحلوة بتضل قريبة. ❤️",
- unsaid: "يمكن مش دايمًا بعرف أرتّب كل اللي بقلبي بالكلام، بس بدي تعرف إنك شخص غالي، وإن تفاصيلك الصغيرة بتفرق، وإنّي بتمنى أكون سبب راحة وفرحة إلك مثل ما وجودك بضيف لحياتي أشياء حلوة. مش لازم يكون في مناسبة عشان أحكيلك هالحكي.",
- wish: "أمنيتي إلك إنك توصل لكل حلم بتسعى إله، وتشوف تعبك وهو بصير نجاح، وتضل قوي من غير ما تنسى ترتاح، وتلاقي أيام بتعوضك عن كل يوم كان صعب. يا رب تضل بخير، وتكون أيامك الجاية أحنّ وأجمل. 🌷"
+morning: "صباح الخير يا أحمد ❤️ يا رب تصحى وقلبك مرتاح، ويكون يومك خفيف وحلو، وتلاقي فيه سبب جديد تبتسم عشانه. حبيت أتركلك هون كلمة حلوة تسبق يومك: وجودك بالدنيا إله مكانة كبيرة بقلبي، وبتمنالك كل الخير اللي بتستحقه.",
+miss: "إذا اشتقت، تذكّر إن في حدا بتمنالك الخير من قلبه، وبتفرح لفرحك وبتدعي تشوفك دايمًا مرتاح ومبسوط. يمكن المسافات أو الانشغال ياخدوا من وقتنا، بس الذكريات الحلوة بتضل قريبة. ❤️",
+unsaid: "يمكن مش دايمًا بعرف أرتّب كل اللي بقلبي بالكلام، بس بدي تعرف إنك شخص غالي، وإن تفاصيلك الصغيرة بتفرق، وإنّي بتمنى أكون سبب راحة وفرحة إلك مثل ما وجودك بضيف لحياتي أشياء حلوة. مش لازم يكون في مناسبة عشان أحكيلك هالحكي.",
+wish: "أمنيتي إلك إنك توصل لكل حلم بتسعى إله، وتشوف تعبك وهو بصير نجاح، وتضل قوي من غير ما تنسى ترتاح، وتلاقي أيام بتعوضك عن كل يوم كان صعب. يا رب تضل بخير، وتكون أيامك الجاية أحنّ وأجمل. 🌷"
 };
+
 function unlock(){
- const entered=document.getElementById("password").value;
- if(entered==="03102026"){
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("content").classList.remove("hidden");
- }else{
-  document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";
- }
+  const entered=document.getElementById("password").value;
+  if(entered==="03102026"){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("content").classList.remove("hidden");
+  }else{
+    document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";
+  }
 }
 function reveal(id){
- const section=document.getElementById(id);
- section.classList.remove("hidden");
- section.scrollIntoView({behavior:"smooth",block:"start"});
+  const section=document.getElementById(id);
+  section.classList.remove("hidden");
+  section.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showNote(which){
- const note=document.getElementById("note");
- note.textContent=notes[which];
- note.classList.remove("hidden");
+  const note=document.getElementById("note");
+  note.textContent=notes[which];
+  note.classList.remove("hidden");
+  note.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 setInterval(()=>{
- const h=document.createElement("span");
- h.className="heart";h.textContent="❤";
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize=(14+Math.random()*22)+"px";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),8000);
+  const h=document.createElement("span");
+  h.className="heart";h.textContent="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*22)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
 },700);
 </script>
 </body>
- </html>
+</html>
