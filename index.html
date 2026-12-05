@@ -12,24 +12,20 @@ main{width:min(920px,92%);margin:auto;padding:28px 0 50px}
 h1,h2{color:#ffd6df}
 p{line-height:2}
 input{padding:14px;border:0;border-radius:12px;width:min(260px,90%);font-size:17px;text-align:center}
-button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#35101d;font-size:17px;font-weight:bold;margin-top:12px}
-.hidden{display:none}
+button{padding:13px 25px;border:0;border-radius:12px;background:#e9a1b5;color:#35101d;font-size:17px;font-weight:bold;margin:10px 5px;cursor:pointer}
+.hidden{display:none!important}
 .gallery{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:22px}
 .gallery img{display:block;width:100%;max-width:470px;height:auto;max-height:620px;object-fit:contain;border-radius:18px;border:2px solid #ffffff45;box-shadow:0 10px 28px #0006;opacity:0;animation:photoIn .9s ease forwards}
-.gallery img:nth-child(1){animation-delay:.1s}
-.gallery img:nth-child(2){animation-delay:.35s}
-.gallery img:nth-child(3){animation-delay:.6s}
-.gallery img:nth-child(4){animation-delay:.85s}
-.gallery img:nth-child(5){animation-delay:1.1s}
-.gallery img:nth-child(6){animation-delay:1.35s}
-.gallery img:nth-child(7){animation-delay:1.6s}
-.gallery img:nth-child(8){animation-delay:1.85s}
-.gallery img:nth-child(9){animation-delay:2.1s}
+.gallery img:nth-child(1){animation-delay:.1s}.gallery img:nth-child(2){animation-delay:.35s}.gallery img:nth-child(3){animation-delay:.6s}.gallery img:nth-child(4){animation-delay:.85s}.gallery img:nth-child(5){animation-delay:1.1s}.gallery img:nth-child(6){animation-delay:1.35s}.gallery img:nth-child(7){animation-delay:1.6s}.gallery img:nth-child(8){animation-delay:1.85s}.gallery img:nth-child(9){animation-delay:2.1s}
 @keyframes photoIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 .tiktok-videos{display:flex;flex-direction:column;align-items:center;gap:24px}.tiktok-videos iframe{width:min(325px,100%);height:578px;aspect-ratio:auto;max-width:100%;border-radius:18px}
 .message{white-space:normal;text-align:center;font-size:17px}
 .last-line{color:#ffd6df;font-weight:bold;font-size:19px;margin-top:22px}
+.welcome-text{font-size:21px;color:#ffe0e8;font-weight:bold;line-height:2.1}
+.stickers{font-size:34px;letter-spacing:8px;margin:16px 0}
+.note-box{background:#ffffff12;border-radius:16px;padding:18px;margin-top:18px}
+.sticker-placeholder{border:1px dashed #ffd6df88;border-radius:16px;padding:22px;margin:18px auto;max-width:300px;color:#ffd6df}
 .heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.65;pointer-events:none}
 @keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gallery img{opacity:1;animation:none}.heart{display:none}}
@@ -39,18 +35,52 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <main>
 <section class="card" id="login">
 <h1>إلى أحمد ❤️</h1>
-<p>قبل ما تفتح المفاجأة... اسمع هالأغنية 🎵</p>
-<iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs" title="YouTube music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<p>اضغط تشغيل الأغنية، وبعدها أدخل كلمة السر لفتح المفاجأة.</p>
+<p>في مفاجأة صغيرة مستنياك… 💗</p>
 <input id="password" type="password" placeholder="اكتب كلمة السر">
 <br><button onclick="unlock()">افتح المفاجأة</button>
 <p id="error" style="color:#ffd0dc"></p>
 </section>
 
 <div id="content" class="hidden">
-<section class="card">
+<section class="card" id="welcome">
 <h1>A little piece of my heart ❤️</h1>
-<p>كل سنة وإنت بخير يا أحمد، يا رب تكون سنتك الجديدة مليانة فرح وراحة وتحقيق لكل اللي بتتمناه.</p>
+<p class="welcome-text">يا صباح الدلع على زلمي الحلو، يا روحي ويا عيوني ويا أحلى معضّل بالدنيا، يا مدلّلي إنتتت 😂🫂❤️ حبيبتك بتحبككك! 💗</p>
+<div class="stickers">🥹 💗 🫂</div>
+<p>صباحك حب وفرح يا أحمد… واخترتلك «خليك معايا» عشان تبدأ يومك بأحلى إحساس 🎵</p>
+<iframe src="https://www.youtube.com/embed/fGFB29lQ-Vs" title="عمرو دياب - خليك معايا" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<p>اضغط تشغيل الأغنية، وبعدها افتح المفاجآت وحدة وحدة ❤️</p>
+<button onclick="reveal('hugSection')">افتح لو مشتاق 🫂</button>
+</section>
+
+<section class="card hidden" id="hugSection">
+<h2>تعال خذ حضن بالكلام 🫂</h2>
+<div class="tiktok-videos">
+<iframe src="https://www.tiktok.com/player/v1/7696472209396731156?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="TikTok hug video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+<div class="note-box message">لو كنت جنبك هلأ، كان أول إشي بدي أعمله إني أطمن عليك، وأعطيك حضن طويل، وأحكيلك إنك غالي وإنه بتمنالك كل الخير بالدنيا. 🫂❤️</div>
+<div class="stickers">🫂 💞 🥺</div>
+<button onclick="reveal('secondVideoSection')">في حاجة تانية لازم تشوفها… ❤️</button>
+</section>
+
+<section class="card hidden" id="secondVideoSection">
+<h2>كلام من القلب ❤️</h2>
+<div class="tiktok-videos">
+<iframe src="https://www.tiktok.com/player/v1/7694015819071851796?music_info=1&description=1&autoplay=0&muted=0&embed_from=embed_page" title="TikTok romantic video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+<button onclick="reveal('songSection')">وفي أغنية كمان إلك 🎶</button>
+</section>
+
+<section class="card hidden" id="songSection">
+<h2>أنا ابنك يوم وحبيبك يوم… ❤️</h2>
+<p>مقطع «كلام» اللي اخترته إلك 🎵</p>
+<iframe src="https://www.youtube.com/embed/UF7uTLLgtlw" title="كلام" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<button onclick="reveal('lastSection')">آخر مفاجأة 🙈</button>
+</section>
+
+<section class="card hidden" id="lastSection">
+<h2>وهاي آخر وحدة… 🙈💗</h2>
+<p>ضحكة صغيرة عشان أختم مفاجأتك بأحلى شي.</p>
+<div class="sticker-placeholder" id="lastSticker">مكان الستيكر المتحرك الأخير 💗<br>رح نضيف GIF الطفل هون لما يكون جاهز</div>
 </section>
 
 <section class="card">
@@ -66,16 +96,6 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٢٠_Gallery.jpg" alt="ذكرى 7">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٣٦_Gallery.jpg" alt="ذكرى 8">
 <img src="Screenshot_٢٠٢٦١٢٠٤_١٩٣٠٥٠_Gallery.jpg" alt="ذكرى 9">
-</div>
-</section>
-
-
-<section class="card">
-<h2>🎞️ لحظات حلوة</h2>
-<p>فيديوهين اخترتهم عشان يضلّوا جزء من المفاجأة ❤️</p>
-<div class="tiktok-videos">
-<iframe src="https://www.tiktok.com/player/v1/7696472209396731156?music_info=1&description=1&autoplay=1&muted=1&embed_from=embed_page" title="TikTok video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-<iframe src="https://www.tiktok.com/player/v1/7694015819071851796?music_info=1&description=1&autoplay=1&muted=1&embed_from=embed_page" title="TikTok video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 </div>
 </section>
 
@@ -109,19 +129,24 @@ const notes = {
  unsaid: "يمكن مش دايمًا بعرف أرتّب كل اللي بقلبي بالكلام، بس بدي تعرف إنك شخص غالي، وإن تفاصيلك الصغيرة بتفرق، وإنّي بتمنى أكون سبب راحة وفرحة إلك مثل ما وجودك بضيف لحياتي أشياء حلوة. مش لازم يكون في مناسبة عشان أحكيلك هالحكي.",
  wish: "أمنيتي إلك إنك توصل لكل حلم بتسعى إله، وتشوف تعبك وهو بصير نجاح، وتضل قوي من غير ما تنسى ترتاح، وتلاقي أيام بتعوضك عن كل يوم كان صعب. يا رب تضل بخير، وتكون أيامك الجاية أحنّ وأجمل. 🌷"
 };
+function unlock(){
+ const entered=document.getElementById("password").value;
+ if(entered==="03102026"){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("content").classList.remove("hidden");
+ }else{
+  document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";
+ }
+}
+function reveal(id){
+ const section=document.getElementById(id);
+ section.classList.remove("hidden");
+ section.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function showNote(which){
  const note=document.getElementById("note");
  note.textContent=notes[which];
  note.classList.remove("hidden");
-}
-function unlock(){
-  const entered=document.getElementById("password").value;
-  if(entered==="03102026"){
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("content").classList.remove("hidden");
-  }else{
-    document.getElementById("error").textContent="كلمة السر مش صحيحة، جرّب مرة ثانية.";
-  }
 }
 setInterval(()=>{
  const h=document.createElement("span");
@@ -133,4 +158,4 @@ setInterval(()=>{
 },700);
 </script>
 </body>
-  </html>
+ </html>
