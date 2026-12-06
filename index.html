@@ -40,8 +40,27 @@ iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:16px}
 hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 .menu-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .menu-buttons button{max-width:230px}
-@media(max-width:520px){.card{padding:19px 13px}.welcome-text{font-size:18px}.note-button{max-width:46%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important}}
+
+/* مفاجأة الصور والأغاني */
+.photo-surprise{max-width:720px;margin:20px auto}
+.photo-memory{background:linear-gradient(145deg,#ffffff16,#ffffff08);border:1px solid #ffd6df55;border-radius:22px;padding:18px;margin:24px auto;box-shadow:0 12px 30px #0005}
+.photo-memory img{width:100%;max-width:500px;max-height:650px;object-fit:contain;border-radius:17px;border:2px solid #ffffff55;box-shadow:0 10px 30px #0006;animation:photoIn .9s ease both}
+.photo-caption{font-size:18px;line-height:2.2;color:#ffe2e9;margin:20px auto;max-width:570px}
+.song-player{background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:15px;margin:18px auto;max-width:500px}
+.song-player p{color:var(--pink);font-weight:bold}
+.song-player audio{width:100%;height:45px}
+.surprise-title{font-size:25px}
+
+@media(max-width:520px){
+.card{padding:19px 13px}
+.welcome-text{font-size:18px}
+.note-button{max-width:46%}
+.photo-memory{padding:12px}
+.photo-caption{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -82,13 +101,52 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     </div>
   </section>
 
-  <!-- الأغنية -->
-  <section class="card hidden" id="songSurprise">
-    <h2>جنب حبيبي ❤️</h2>
-    <p>أغنية صغيرة للمفاجأة 🎵</p>
-    <p>اضغط لفتح الأغنية على يوتيوب:</p>
-    <a href="https://www.youtube.com/results?search_query=عمرو+دياب+جنب+حبيبي" target="_blank" rel="noopener" style="color:#ffe0e8">افتح أغنية جنب حبيبي – عمرو دياب</a>
-    <p class="small">حذفت «يا طبطب» من الموقع نهائيًا.</p>
+  <!-- مفاجأة الصور والأغنيتين -->
+  <section class="card hidden" id="photoSurprise">
+    <h2 class="surprise-title">إلك صورتين من قلبي ❤️</h2>
+    <p>في صور بنحتفظ فيها، وفي صور بتصير ذكرى بالقلب 🥹</p>
+
+    <div class="photo-surprise">
+
+      <!-- الصورة الأولى -->
+      <div class="photo-memory">
+        <img src="file_000000007ca881f483af83364b126c85.png" alt="صورتنا الأولى">
+        <div class="photo-caption">
+          بحبك كتير، ولو ضليت أحكيلك قديش بحبك من هون لبكرا، برضه ما رح أوفيك حقك. إنت مش متخيل قديش إلك مكانة بقلبي، وقديش وجودك بحياتي بيفرق معي.
+
+          بحب أحكيلك وأسمعك وأطمن عليك، وبدي إياك تعرف إنه إلك قلب بتمنالك الخير وبتحب تشوفك مرتاح ومبسوط.
+
+          يا رب نضل دايمًا إيد واحدة، نوقف جنب بعض ونهوّن على بعض كل إشي صعب. الله يخليك إلي يا حبيبي، ويضلّك بخير يا أغلى الناس على قلبي. ❤️🫂
+        </div>
+
+        <div class="song-player">
+          <p>أغنيتك الأولى 🎵❤️</p>
+          <audio controls preload="metadata">
+            <source src="4ff638de34203745e4a1122c0790955a.mp3" type="audio/mpeg">
+            المتصفح لا يدعم تشغيل الصوت.
+          </audio>
+        </div>
+      </div>
+
+      <!-- الصورة الثانية -->
+      <div class="photo-memory">
+        <img src="file_00000000e95081f4acc9bdfcdff99c3c.png" alt="صورتنا الثانية">
+        <div class="photo-caption">
+          يمكن مش كل الطريق بتوصل، بس وجودك في طريقي خلّى حتى الضياع يبقى أمان ❤️🫀
+        </div>
+
+        <div class="song-player">
+          <p>وأغنيتك الثانية 🎶💗</p>
+          <audio controls preload="metadata">
+            <source src="f61c4d8ef9cde782b79e0f4934f0c431.mp3" type="audio/mpeg">
+            المتصفح لا يدعم تشغيل الصوت.
+          </audio>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="last-line">كل صورة إلها حكاية… وإنت أحلى حكاياتي ❤️</p>
     <button type="button" id="enterSite">كمّل المفاجأة ❤️</button>
   </section>
 
@@ -288,14 +346,24 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
   $("openSong").addEventListener("click", () => {
     $("loveGate").classList.add("hidden");
-    $("songSurprise").classList.remove("hidden");
-    $("songSurprise").scrollIntoView({behavior:"smooth",block:"center"});
+    $("photoSurprise").classList.remove("hidden");
+    $("photoSurprise").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
   $("enterSite").addEventListener("click", () => {
-    $("songSurprise").classList.add("hidden");
+    $("photoSurprise").classList.add("hidden");
     $("mainMenu").classList.remove("hidden");
     $("mainMenu").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  /* لا تعمل الأغنيتان في نفس الوقت */
+  const audioPlayers = document.querySelectorAll("audio");
+  audioPlayers.forEach(player => {
+    player.addEventListener("play", () => {
+      audioPlayers.forEach(other => {
+        if (other !== player) other.pause();
+      });
+    });
   });
 
   const panels = [
