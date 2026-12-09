@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -108,7 +107,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
 <div id="content" class="hidden">
 
-  <!-- سؤال الحب -->
+  <!-- سؤال الحب - محفوظ لكنه لن يظهر بعد تسجيل الدخول -->
   <section class="card" id="loveGate">
     <div id="questionOne">
       <img class="last-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر">
@@ -132,14 +131,13 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     </div>
   </section>
 
-  <!-- مفاجأة الصور والأغنيتين -->
+  <!-- مفاجأة الصور والأغنيتين - محفوظة ومخفية -->
   <section class="card hidden" id="photoSurprise">
     <h2 class="surprise-title">إلك صورتين من قلبي ❤️</h2>
     <p>في صور بنحتفظ فيها، وفي صور بتصير ذكرى بالقلب 🥹</p>
 
     <div class="photo-surprise">
 
-      <!-- الصورة الأولى -->
       <div class="photo-memory">
         <img src="file_000000007ca881f483af83364b126c85.png" alt="صورتنا الأولى">
         <div class="photo-caption">
@@ -158,7 +156,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
         </div>
       </div>
 
-      <!-- الصورة الثانية -->
       <div class="photo-memory">
         <img src="file_00000000e95081f4acc9bdfcdff99c3c.png" alt="صورتنا الثانية">
         <div class="photo-caption">
@@ -180,7 +177,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <button type="button" id="enterSite">كمّل المفاجأة ❤️</button>
   </section>
 
-  <!-- صفحة الزعل -->
+  <!-- صفحة الزعل: أول صفحة تظهر بعد كلمة السر -->
   <section class="card hidden" id="sadPage">
     <h1>زعلانة منك؟ 🥺💔</h1>
 
@@ -395,7 +392,14 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       $("error").textContent = "";
       $("login").classList.add("hidden");
       $("content").classList.remove("hidden");
-      window.scrollTo({top:0,behavior:"smooth"});
+
+      /* التعديل: بعد كلمة السر تظهر صفحة الزعل مباشرة */
+      $("loveGate").classList.add("hidden");
+      $("photoSurprise").classList.add("hidden");
+      $("mainMenu").classList.add("hidden");
+      $("sadPage").classList.remove("hidden");
+
+      $("sadPage").scrollIntoView({behavior:"smooth",block:"start"});
     } else {
       $("error").textContent = "كلمة السر مش صحيحة، جرّب مرة ثانية ❤️";
       $("password").focus();
@@ -424,7 +428,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     $("photoSurprise").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
-  /* بعد مفاجأة الصور تظهر صفحة الزعل فقط */
+  /* زر المفاجأة القديم محفوظ، لكنه غير ظاهر في مسار الدخول الجديد */
   $("enterSite").addEventListener("click", () => {
     $("photoSurprise").classList.add("hidden");
     $("mainMenu").classList.add("hidden");
@@ -487,3 +491,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
 </body>
 </html>
+
+
+
