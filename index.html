@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#300713">
 <title>A little piece of my heart ❤️</title>
+
 <style>
 :root{--pink:#ffd6df;--rose:#e9a1b5;--dark:#21070f;--card:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -51,18 +52,46 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 .song-player audio{width:100%;height:45px}
 .surprise-title{font-size:25px}
 
+/* صفحة الزعل والستيكرات */
+.sad-sticker-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  max-width:520px;
+  margin:22px auto;
+}
+.sad-sticker-grid img{
+  width:100%;
+  height:145px;
+  object-fit:contain;
+  border-radius:16px;
+  background:#ffffff12;
+  padding:8px;
+}
+.sad-phrase{
+  background:#ffffff12;
+  border:1px solid #ffd6df35;
+  border-radius:16px;
+  padding:15px;
+  margin:13px auto;
+  line-height:2;
+  color:#ffe2e9;
+}
+
 @media(max-width:520px){
-.card{padding:19px 13px}
-.welcome-text{font-size:18px}
-.note-button{max-width:46%}
-.photo-memory{padding:12px}
-.photo-caption{font-size:16px}
+  .card{padding:19px 13px}
+  .welcome-text{font-size:18px}
+  .note-button{max-width:46%}
+  .photo-memory{padding:12px}
+  .photo-caption{font-size:16px}
+  .sad-sticker-grid img{height:125px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{scroll-behavior:auto!important;animation:none!important}
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important}
 }
 </style>
 </head>
+
 <body>
 <main>
 
@@ -87,6 +116,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       <input id="loveAnswer" type="text" placeholder="اكتب جوابك هون..." autocomplete="off">
       <button type="button" id="sendLove">إرسال ❤️</button>
     </div>
+
     <div id="questionTwo" class="hidden">
       <img class="last-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣٥_WhatsApp.jpg" alt="ستيكر">
       <h2>معقول هيك بس؟ 😂❤️</h2>
@@ -94,6 +124,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       <input id="moreAnswer" type="text" placeholder="طيب احكي كمان..." autocomplete="off">
       <button type="button" id="sendMore">إرسال 💗</button>
     </div>
+
     <div id="questionThree" class="hidden">
       <h2>طيب اقتنعت 😂❤️</h2>
       <p>يلا… جهّز حالك للمفاجأة اللي بعدها</p>
@@ -115,7 +146,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
           بحبك كتير، ولو ضليت أحكيلك قديش بحبك من هون لبكرا، برضه ما رح أوفيك حقك. إنت مش متخيل قديش إلك مكانة بقلبي، وقديش وجودك بحياتي بيفرق معي.
 
           بحب أحكيلك وأسمعك وأطمن عليك، وبدي إياك تعرف إنه إلك قلب بتمنالك الخير وبتحب تشوفك مرتاح ومبسوط.
-
           يا رب نضل دايمًا إيد واحدة، نوقف جنب بعض ونهوّن على بعض كل إشي صعب. الله يخليك إلي يا حبيبي، ويضلّك بخير يا أغلى الناس على قلبي. ❤️🫂
         </div>
 
@@ -150,12 +180,56 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <button type="button" id="enterSite">كمّل المفاجأة ❤️</button>
   </section>
 
-  <!-- قائمة الأزرار -->
+  <!-- صفحة الزعل -->
+  <section class="card hidden" id="sadPage">
+    <h1>زعلانة منك؟ 🥺💔</h1>
+
+    <div class="sad-phrase">باتمانيي لم يعد يحبنييي 😭💔</div>
+    <div class="sad-phrase">حتى باتماني تخلى عني؟</div>
+    <div class="sad-phrase">باتمانيي وين أيام ما كنت أنا المفضلة عندك؟</div>
+    <div class="sad-phrase">لم يعد يسأل عني، لم يعد يراضيني، لم يعد يحبني 💔</div>
+    <div class="sad-phrase">أنا وباتماني زعلانين، وهو ولا على باله!</div>
+    <div class="sad-phrase">طب مين بده يصالحني إذا باتماني مش راضي؟ 🥺</div>
+    <div class="sad-phrase">كنت مفكرة حالي أميرة باتماني، طلعت زعلانة لحالي 😂</div>
+    <div class="sad-phrase">حتى هدول عرفوا إني زعلانة، وإنت لسه مش حاسس؟ 😭</div>
+
+    <div class="sad-sticker-grid">
+      <img src="sticker-batman-01-cat.png" alt="ستيكر 1">
+      <img src="sticker-batman-02-pout.png" alt="ستيكر 2">
+      <img src="sticker-batman-03-side-eye.png" alt="ستيكر 3">
+      <img src="sticker-batman-04-teary.png" alt="ستيكر 4">
+      <img src="sticker-batman-05-forehead.png" alt="ستيكر 5">
+      <img src="Screenshot_٢٠٢٦١٢٠٩_٢٣١١٥٨_WhatsApp.jpg" alt="ستيكر 6">
+      <img src="Screenshot_٢٠٢٦١٢٠٩_٢٣١٢٢٧_WhatsApp.jpg" alt="ستيكر 7">
+      <img src="Screenshot_٢٠٢٦١٢٠٩_٢٣١٢٣٠_WhatsApp.jpg" alt="ستيكر 8">
+    </div>
+
+    <div class="sad-phrase">طب وين باتماني اللي كان يراضيني؟</div>
+    <div class="sad-phrase">أنا مش زعلانة عشان أضل زعلانة… أنا بس بدي أحس إنك ما بتهون عليك زعلتي. 🥺❤️</div>
+    <div class="sad-phrase">باتمانيي، مش طالبة غير تراضيني وتفهم ليش زعلت.</div>
+
+    <hr>
+
+    <h2>وبين كل هالزعل… في دعوة إلك 🤍</h2>
+
+    <div class="note-box message">
+      اللهم إني استودعتك قلبًا أحبه 🤍
+      اللهم اكتب له راحةً لا تنقطع، وفرحًا يملأ قلبه، وتوفيقًا يرافق خطواته، واحفظه من كل سوء، واجعل أيامه القادمة أجمل مما يتمنى، وارزقه من الخير فوق ما يرجو.
+      اللهم لا تريني فيه بأسًا يبكيني، وأسعد قلبه دائمًا. 🤍
+    </div>
+
+    <p class="last-line">
+      حتى وأنا زعلانة منك، ما بنسى أدعيلك… لأنك غالي، وبضل أتمنى لك كل الخير. 🤍
+    </p>
+  </section>
+
+  <!-- قائمة الأزرار القديمة - تبقى مخفية -->
   <section class="card hidden" id="mainMenu">
     <h1>A little piece of my heart ❤️</h1>
     <p class="welcome-text">كل سنة وإنت بخير يا أحمد، يا رب تكون سنتك الجديدة مليانة فرح وراحة وتحقيق لكل اللي بتتمناه. 🩷</p>
     <p>هذا المكان إلك، جمعت فيه شوية من الكلام والذكريات اللي بحبها.</p>
     <p class="small">كل زر وراه حكاية صغيرة… افتح اللي بدك إياه ❤️</p>
+
     <div class="menu-buttons">
       <button data-open="welcome">كلمة صغيرة إلك ❤️</button>
       <button data-open="counterCard">عداد أيامنا ⏳</button>
@@ -350,10 +424,12 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     $("photoSurprise").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
+  /* بعد مفاجأة الصور تظهر صفحة الزعل فقط */
   $("enterSite").addEventListener("click", () => {
     $("photoSurprise").classList.add("hidden");
-    $("mainMenu").classList.remove("hidden");
-    $("mainMenu").scrollIntoView({behavior:"smooth",block:"start"});
+    $("mainMenu").classList.add("hidden");
+    $("sadPage").classList.remove("hidden");
+    $("sadPage").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
   /* لا تعمل الأغنيتان في نفس الوقت */
@@ -408,5 +484,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   });
 })();
 </script>
+
 </body>
 </html>
