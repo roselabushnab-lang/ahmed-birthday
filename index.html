@@ -237,10 +237,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       حتى وأنا زعلانة منك، ما بنسى أدعيلك… لأنك غالي، وبضل أتمنى لك كل الخير. 🤍
     </p>
 
-    <hr>
-    <h2>طيب… تعال نتصالح؟ 🥺❤️</h2>
-    <p>لسه في مفاجآت كثيرة مستنيّاك…</p>
-    <button type="button" id="goToMenu">افتح باقي المفاجآت ❤️</button>
+    <button type="button" data-back>رجوع للأزرار ❤️</button>
   </section>
 
   <!-- القائمة الرئيسية بكل الأزرار -->
@@ -263,6 +260,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       <button data-open="prayerCard">دعوة إلك 🤲</button>
       <button data-open="twelveCard">12.12 — إلك وحدك 🤍</button>
       <button data-open="lastCard">آخر حكي ❤️</button>
+      <button data-open="sadPage">زعلانة منك؟ 🥺💔</button>
     </div>
   </section>
 
@@ -409,7 +407,19 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       </div>
 
       <div class="twelve-part">
-        من يوم ما رزقني الله قربك، صارت حياتي مختلفة. دخلت عليها سعادة ما كنت أعرف أوصفها، وصار في تفاصيل صغيرة بتفرّحني لمجرد إنها بتذكّرني فيك. وجودك بحد ذاته عجب، ونعمة بحمد ربنا عليها كل يوم. يا أجمل ما في حياتي، ويا أجمل أشيائي، يا روحي وراحتي ورفيق أيامي.
+        من يوم ما رزقني الله قربك، أصبحت حياتي مختلفة. منذ دخولك إلى حياتي وأنا أعيش سعادة أحمد الله عليها دائمًا؛ بفضل الله ثم بوجودك أنت.
+      </div>
+
+      <div class="twelve-part">
+        أنت ظلي وخِلّي ورفيق روحي، وجودك بحد ذاته عجب من عجائب الحياة، يا أجمل ما في حياتي، ويا أجمل أشيائي، ويا روحي وراحتي.
+      </div>
+
+      <div class="twelve-part">
+        أعجبني كيف أصبحت الحياة والأيام معك أجمل، وكيف صرت النعمة التي رزقني الله بها، فاكتفيت بقربها عن أشياء كثيرة.
+      </div>
+
+      <div class="twelve-part">
+        وكأن قلبي، بعدما عرفك، لم يعد يبحث عن أحد؛ اكتفى بك أنت، يا حبيب قلبي، اليوم وبكرا وكل يوم، دائمًا وأبدًا. 🤍
       </div>
 
       <div class="twelve-part">
@@ -451,7 +461,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       <p class="twelve-small">12.12 — تاريخ صغير، بس الكلام اللي فيه إلك كبير. 🤍</p>
     </div>
 
-    <button type="button" id="twelveBack" class="hidden">رجوع للأزرار ❤️</button>
+    <button type="button" id="twelveBack" class="hidden">افتح باقي المفاجآت ❤️</button>
   </section>
 
   <!-- آخر حكي -->
@@ -482,7 +492,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   const panels = [
     "mainMenu","welcome","counterCard","memories","videos",
     "birthdayLetter","reassuranceCard","prideCard","morningCard",
-    "tiredCard","prayerCard","twelveCard","lastCard"
+    "tiredCard","prayerCard","twelveCard","lastCard","sadPage"
   ];
 
   function showPanel(id) {
@@ -501,10 +511,13 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
       $("loveGate").classList.add("hidden");
       $("photoSurprise").classList.add("hidden");
-      $("mainMenu").classList.add("hidden");
-      $("sadPage").classList.remove("hidden");
 
-      $("sadPage").scrollIntoView({behavior:"smooth",block:"start"});
+      /* ابدأ برسالة 12.12 وحدها */
+      $("twelveIntro").classList.remove("hidden");
+      $("twelveMessage").classList.add("hidden");
+      $("twelveBack").classList.add("hidden");
+
+      showPanel("twelveCard");
     } else {
       $("error").textContent = "كلمة السر مش صحيحة، جرّب مرة ثانية ❤️";
       $("password").focus();
@@ -536,13 +549,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
   $("enterSite").addEventListener("click", () => {
     $("photoSurprise").classList.add("hidden");
-    $("sadPage").classList.remove("hidden");
-    $("sadPage").scrollIntoView({behavior:"smooth",block:"start"});
-  });
-
-  /* زر الانتقال من صفحة الزعل إلى كل المفاجآت */
-  $("goToMenu").addEventListener("click", () => {
-    $("sadPage").classList.add("hidden");
     showPanel("mainMenu");
   });
 
@@ -610,6 +616,5 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
 </body>
 </html>
-
 
 
