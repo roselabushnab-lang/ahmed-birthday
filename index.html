@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -99,6 +100,36 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 }
 .twelve-small{font-size:14px;color:#f5cbd5;line-height:2}
 
+/* رسالة أحمد التي تظهر بعد كلمة السر */
+.ahmed-note-card{
+  background:linear-gradient(160deg,rgba(105,25,54,.7),rgba(30,5,16,.94));
+  border:1px solid #ffd6df65;
+}
+.ahmed-note-image{
+  display:block;
+  width:100%;
+  max-width:520px;
+  max-height:700px;
+  height:auto;
+  object-fit:contain;
+  margin:20px auto;
+  border-radius:18px;
+  border:2px solid #ffffff55;
+  box-shadow:0 10px 30px #0006;
+}
+.ahmed-note-text{
+  background:linear-gradient(145deg,#ffffff16,#ffffff08);
+  border:1px solid #ffd6df35;
+  border-radius:18px;
+  padding:20px;
+  margin:20px auto;
+  max-width:720px;
+  font-size:17px;
+  line-height:2.3;
+  text-align:center;
+}
+.ahmed-note-text p{margin:12px 0}
+
 @media(max-width:520px){
   .card{padding:19px 13px}
   .welcome-text{font-size:18px}
@@ -108,6 +139,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   .sad-sticker-grid img{height:125px}
   .twelve-date{font-size:46px}
   .twelve-part{font-size:16px;padding:16px}
+  .ahmed-note-text{font-size:16px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation:none!important}
@@ -240,6 +272,45 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <button type="button" data-back>رجوع للأزرار ❤️</button>
   </section>
 
+  <!-- رسالة أحمد الجديدة: تظهر مباشرة بعد كلمة السر -->
+  <section class="card ahmed-note-card hidden" id="ahmedNoteCard">
+    <div class="twelve-glow">✦ 🤍 ✦</div>
+    <h2>أما إنت يا أحمد… 🤍</h2>
+    <p class="twelve-subtitle">في شغلة بدي أحكيلك إياها من قلبي…</p>
+
+    <img
+      class="ahmed-note-image"
+      src="Screenshot_٢٠٢٦١٢١٢_٢٢٢٢٥٨_Gallery.jpg"
+      alt="صورة الرسالة">
+
+    <div class="ahmed-note-text">
+      <p>وبدي أحكيلك شغلة من قلبي…</p>
+
+      <p>أنا مش حابة أبعد عنك، ولا حابة تحس إن ظروفك أو الأيام الصعبة اللي بتمر فيها ممكن تخليني أختار البُعد عنك.</p>
+
+      <p>بالعكس، بتمنى أكون من الناس اللي وجودهم بحياتك بيريّحك، مش بزيد عليك.</p>
+
+      <p>بس بنفس الوقت، آخر إشي بتمناه إني أحكيلك كلمة تضايقك، أو أسألك عن إشي إنت مش مستعد تحكي فيه، أو أحسسك إنك مطالب تشرحلي شو جواك.</p>
+
+      <p>يمكن أحيانًا بسكت مش لأني ما بدي أحكي معك، لكن لأني بخاف تكون محتاج هدوء، وآخر إشي بدي إياه إني أكون ضغط زيادة عليك.</p>
+
+      <p>عشان هيك، حتى لو اخترت تسكت شوي، أنا بحترم هالشي، ومش رح أضغط عليك.</p>
+
+      <p>بس لا تفكر إن سكوتك لازم يعني إني أختفي، أو إنك لما تمر بوقت صعب لازم تواجه كل إشي لحالك.</p>
+
+      <p>مش لازم تحكي، ومش لازم تشرح، ومش لازم تكون بخير كل الوقت.</p>
+
+      <p>كل اللي بتمناه إنك تكون بخير، وإن قلبك يرتاح، وإن ربنا يعوضك عن كل إشي تمنّيته وما صار.</p>
+
+      <p>وخد وقتك يا أحمد، واهتم بحالك، ولا تحمل قلبك فوق طاقته.</p>
+
+      <p class="last-line">الله يريح بالك، ويجبر خاطرك، ويكتبلك من الخير أجمله. ❤️</p>
+    </div>
+
+    <div class="twelve-glow">🤍</div>
+    <button type="button" id="openRestSite">افتح باقي المفاجآت ❤️</button>
+  </section>
+
   <!-- القائمة الرئيسية بكل الأزرار -->
   <section class="card hidden" id="mainMenu">
     <h1>A little piece of my heart ❤️</h1>
@@ -261,6 +332,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       <button data-open="twelveCard">12.12 — إلك وحدك 🤍</button>
       <button data-open="lastCard">آخر حكي ❤️</button>
       <button data-open="sadPage">زعلانة منك؟ 🥺💔</button>
+      <button data-open="ahmedNoteCard">أما إنت يا أحمد… 🤍</button>
     </div>
   </section>
 
@@ -492,7 +564,8 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   const panels = [
     "mainMenu","welcome","counterCard","memories","videos",
     "birthdayLetter","reassuranceCard","prideCard","morningCard",
-    "tiredCard","prayerCard","twelveCard","lastCard","sadPage"
+    "tiredCard","prayerCard","twelveCard","lastCard","sadPage",
+    "ahmedNoteCard"
   ];
 
   function showPanel(id) {
@@ -512,12 +585,12 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       $("loveGate").classList.add("hidden");
       $("photoSurprise").classList.add("hidden");
 
-      /* ابدأ برسالة 12.12 وحدها */
+      /* ابدأ برسالة أحمد الجديدة مباشرة بعد كلمة السر */
       $("twelveIntro").classList.remove("hidden");
       $("twelveMessage").classList.add("hidden");
       $("twelveBack").classList.add("hidden");
 
-      showPanel("twelveCard");
+      showPanel("ahmedNoteCard");
     } else {
       $("error").textContent = "كلمة السر مش صحيحة، جرّب مرة ثانية ❤️";
       $("password").focus();
@@ -549,6 +622,11 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
   $("enterSite").addEventListener("click", () => {
     $("photoSurprise").classList.add("hidden");
+    showPanel("mainMenu");
+  });
+
+  /* زر الانتقال من رسالة أحمد إلى القائمة الرئيسية */
+  $("openRestSite").addEventListener("click", () => {
     showPanel("mainMenu");
   });
 
@@ -616,5 +694,3 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
 </body>
 </html>
-
-
