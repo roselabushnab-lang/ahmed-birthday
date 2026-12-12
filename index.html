@@ -52,30 +52,52 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 .surprise-title{font-size:25px}
 
 /* صفحة الزعل والستيكرات */
-.sad-sticker-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  max-width:520px;
-  margin:22px auto;
+.sad-sticker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px;margin:22px auto}
+.sad-sticker-grid img{width:100%;height:145px;object-fit:contain;border-radius:16px;background:#ffffff12;padding:8px}
+.sad-phrase{background:#ffffff12;border:1px solid #ffd6df35;border-radius:16px;padding:15px;margin:13px auto;line-height:2;color:#ffe2e9}
+
+/* صفحة 12.12 */
+.twelve-card{
+  background:linear-gradient(160deg,rgba(105,25,54,.65),rgba(30,5,16,.9));
+  border:1px solid #ffd6df55;
+  overflow:hidden;
 }
-.sad-sticker-grid img{
-  width:100%;
-  height:145px;
-  object-fit:contain;
-  border-radius:16px;
-  background:#ffffff12;
-  padding:8px;
+.twelve-date{
+  font-size:58px;
+  letter-spacing:5px;
+  color:#ffe0e8;
+  text-shadow:0 0 25px #ff9dbb99;
+  margin:15px 0;
 }
-.sad-phrase{
-  background:#ffffff12;
+.twelve-subtitle{color:#ffd6df;font-size:17px;line-height:2}
+.twelve-divider{
+  width:65px;height:2px;background:#e9a1b5;margin:25px auto;border:0;
+}
+.twelve-part{
+  background:linear-gradient(145deg,#ffffff16,#ffffff08);
   border:1px solid #ffd6df35;
-  border-radius:16px;
-  padding:15px;
-  margin:13px auto;
-  line-height:2;
-  color:#ffe2e9;
+  border-radius:18px;
+  padding:20px;
+  margin:18px auto;
+  max-width:700px;
+  line-height:2.3;
+  font-size:17px;
+  animation:photoIn .7s ease both;
 }
+.twelve-part p{margin:8px 0}
+.twelve-final{
+  color:#ffe0e8;
+  font-size:21px;
+  font-weight:bold;
+  line-height:2.2;
+  text-shadow:0 0 15px #ffb4ca55;
+}
+.twelve-glow{
+  font-size:28px;
+  margin:15px 0;
+  filter:drop-shadow(0 0 12px #ffb4ca);
+}
+.twelve-small{font-size:14px;color:#f5cbd5;line-height:2}
 
 @media(max-width:520px){
   .card{padding:19px 13px}
@@ -84,6 +106,8 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   .photo-memory{padding:12px}
   .photo-caption{font-size:16px}
   .sad-sticker-grid img{height:125px}
+  .twelve-date{font-size:46px}
+  .twelve-part{font-size:16px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation:none!important}
@@ -107,8 +131,8 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 
 <div id="content" class="hidden">
 
-  <!-- سؤال الحب - محفوظ لكنه لن يظهر بعد تسجيل الدخول -->
-  <section class="card" id="loveGate">
+  <!-- سؤال الحب محفوظ -->
+  <section class="card hidden" id="loveGate">
     <div id="questionOne">
       <img class="last-sticker" src="Screenshot_٢٠٢٦١٢٠٥_٠٧٠٣٣١_WhatsApp.jpg" alt="ستيكر">
       <h2>بتحبني؟ 🥺❤️</h2>
@@ -131,13 +155,12 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     </div>
   </section>
 
-  <!-- مفاجأة الصور والأغنيتين - محفوظة ومخفية -->
+  <!-- مفاجأة الصور والأغنيتين -->
   <section class="card hidden" id="photoSurprise">
     <h2 class="surprise-title">إلك صورتين من قلبي ❤️</h2>
     <p>في صور بنحتفظ فيها، وفي صور بتصير ذكرى بالقلب 🥹</p>
 
     <div class="photo-surprise">
-
       <div class="photo-memory">
         <img src="file_000000007ca881f483af83364b126c85.png" alt="صورتنا الأولى">
         <div class="photo-caption">
@@ -146,7 +169,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
           بحب أحكيلك وأسمعك وأطمن عليك، وبدي إياك تعرف إنه إلك قلب بتمنالك الخير وبتحب تشوفك مرتاح ومبسوط.
           يا رب نضل دايمًا إيد واحدة، نوقف جنب بعض ونهوّن على بعض كل إشي صعب. الله يخليك إلي يا حبيبي، ويضلّك بخير يا أغلى الناس على قلبي. ❤️🫂
         </div>
-
         <div class="song-player">
           <p>أغنيتك الأولى 🎵❤️</p>
           <audio controls preload="metadata">
@@ -161,7 +183,6 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
         <div class="photo-caption">
           يمكن مش كل الطريق بتوصل، بس وجودك في طريقي خلّى حتى الضياع يبقى أمان ❤️🫀
         </div>
-
         <div class="song-player">
           <p>وأغنيتك الثانية 🎶💗</p>
           <audio controls preload="metadata">
@@ -170,14 +191,13 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
           </audio>
         </div>
       </div>
-
     </div>
 
     <p class="last-line">كل صورة إلها حكاية… وإنت أحلى حكاياتي ❤️</p>
     <button type="button" id="enterSite">كمّل المفاجأة ❤️</button>
   </section>
 
-  <!-- صفحة الزعل: أول صفحة تظهر بعد كلمة السر -->
+  <!-- صفحة الزعل -->
   <section class="card hidden" id="sadPage">
     <h1>زعلانة منك؟ 🥺💔</h1>
 
@@ -206,9 +226,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <div class="sad-phrase">باتمانيي، مش طالبة غير تراضيني وتفهم ليش زعلت.</div>
 
     <hr>
-
     <h2>وبين كل هالزعل… في دعوة إلك 🤍</h2>
-
     <div class="note-box message">
       اللهم إني استودعتك قلبًا أحبه 🤍
       اللهم اكتب له راحةً لا تنقطع، وفرحًا يملأ قلبه، وتوفيقًا يرافق خطواته، واحفظه من كل سوء، واجعل أيامه القادمة أجمل مما يتمنى، وارزقه من الخير فوق ما يرجو.
@@ -218,9 +236,14 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <p class="last-line">
       حتى وأنا زعلانة منك، ما بنسى أدعيلك… لأنك غالي، وبضل أتمنى لك كل الخير. 🤍
     </p>
+
+    <hr>
+    <h2>طيب… تعال نتصالح؟ 🥺❤️</h2>
+    <p>لسه في مفاجآت كثيرة مستنيّاك…</p>
+    <button type="button" id="goToMenu">افتح باقي المفاجآت ❤️</button>
   </section>
 
-  <!-- قائمة الأزرار القديمة - تبقى مخفية -->
+  <!-- القائمة الرئيسية بكل الأزرار -->
   <section class="card hidden" id="mainMenu">
     <h1>A little piece of my heart ❤️</h1>
     <p class="welcome-text">كل سنة وإنت بخير يا أحمد، يا رب تكون سنتك الجديدة مليانة فرح وراحة وتحقيق لكل اللي بتتمناه. 🩷</p>
@@ -238,6 +261,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
       <button data-open="morningCard">صباح الخير ☀️</button>
       <button data-open="tiredCard">وقت التعب 🤍</button>
       <button data-open="prayerCard">دعوة إلك 🤲</button>
+      <button data-open="twelveCard">12.12 — إلك وحدك 🤍</button>
       <button data-open="lastCard">آخر حكي ❤️</button>
     </div>
   </section>
@@ -362,6 +386,74 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     <button data-back>رجوع للأزرار ❤️</button>
   </section>
 
+  <!-- مفاجأة 12.12 -->
+  <section class="card twelve-card hidden" id="twelveCard">
+    <div class="twelve-glow">✦ 🤍 ✦</div>
+    <div class="twelve-date">12.12</div>
+    <h2>إلى أجمل نعمة في أيامي</h2>
+    <p class="twelve-subtitle">في تاريخ حبيت أتركلك فيه كلام يمكن الحروف ما تكفيه…</p>
+    <hr class="twelve-divider">
+
+    <div id="twelveIntro">
+      <p class="twelve-part">
+        قبل ما تقرأ… خذ لحظة صغيرة لنفسك.
+        هاي الرسالة إلك، مش مطلوب منك ترد عليها، ولا مطلوب منك تكون بخير عشان تقرأها.
+        بس بديك تعرف قديش وجودك غالي.
+      </p>
+      <button type="button" id="startTwelve">افتح رسالتك 🤍</button>
+    </div>
+
+    <div id="twelveMessage" class="hidden">
+      <div class="twelve-part">
+        يمكن ما أقدر أوفيك بالكلام؛ لأنك شيء أكبر من إنه ينكتب، والحروف مهما كثرت بتضل عاجزة توصفك أو توصف مكانتك بقلبي. بس في حقيقة بقدر أحكيها بكل يقين: نعمتي بالحياة هي وجودك فيها، ووجودك بحياتي لحاله بكفّيني عن أشياء كثيرة.
+      </div>
+
+      <div class="twelve-part">
+        من يوم ما رزقني الله قربك، صارت حياتي مختلفة. دخلت عليها سعادة ما كنت أعرف أوصفها، وصار في تفاصيل صغيرة بتفرّحني لمجرد إنها بتذكّرني فيك. وجودك بحد ذاته عجب، ونعمة بحمد ربنا عليها كل يوم. يا أجمل ما في حياتي، ويا أجمل أشيائي، يا روحي وراحتي ورفيق أيامي.
+      </div>
+
+      <div class="twelve-part">
+        ما بعرف من وين أبدأ، بس بعرف إنك سبب لكثير من الشعور الحلو اللي بمرّ عليّ. إنت الفكرة اللي بتيجي فجأة وبتخليني أبتسم من غير سبب، وإنت الاسم اللي قلبي بيفرح لما يسمعه. بحبك بطريقة أكبر من الحكي، حب صادق وبسيط، بس عميق؛ حب ما بده وعود كبيرة، بده نضل نفهم بعض، ونتحمّل بعض، ونضحك حتى لو الأيام كانت متعبة.
+      </div>
+
+      <div class="twelve-part">
+        معك بحس إن الأيام مهما صعبت بتمر، وإن وجودك بيهوّن أشياء كثيرة. فيك طمأنينة بتشبه الهدوء بعد العاصفة، وراحة بتخليني أحس إن الدنيا لسه فيها أشياء حلوة. إنت مش مجرد شخص بحياتي؛ إنت رفيق، وسند، وونس، وذكرى حلوة بتتجدد كل يوم.
+      </div>
+
+      <div class="twelve-part">
+        وأكثر إشي بحبه فيك إنك صرت جزء من دعواتي. أخاف عليك، وأحيانًا ما بعرف كيف أحميك من الأشياء اللي ممكن توجعك، بس بعرف إني أقدر أستودعك الله بكل لحظة؛ لأن ودائع ربنا ما بتضيع.
+      </div>
+
+      <div class="twelve-part">
+        وإذا اليوم في إشي مضايقك، أو حمل حاسس إنه ثقيل عليك، بتمنى تتذكر إنك مش مطالب تكون قوي بكل لحظة، ولا تخبّي تعبك. بتمنى ربنا يريح قلبك، ويبدّل ضيقك سعة، وتعبك راحة، وحيرتك طمأنينة، ويعطيك من الخير فوق اللي بتتمناه.
+      </div>
+
+      <div class="twelve-part">
+        أنا ما بحتفل بتاريخ 12.12 لمجرد إنه تاريخ مميز، أنا حبيت أخليه مناسبة أذكّرك فيها إن وجودك إله أثر كبير بحياتي، وإنك من النعم اللي ما بدي أتعامل معها كأنها شيء عادي.
+      </div>
+
+      <div class="twelve-part">
+        اليوم، وبكرا، وكل يوم، بظل أتمنى لك الخير، وبظل أدعي إن ضحكتك ما تغيب، وإن قلبك يلاقي الراحة اللي بستحقها.
+      </div>
+
+      <hr class="twelve-divider">
+
+      <div class="twelve-part">
+        <div class="twelve-glow">🤍</div>
+        <p class="twelve-final">
+          أستودعتك الله في كل لحظة، يا أجمل نعمة رزقني الله قربها.
+        </p>
+        <p class="twelve-final">
+          كل عام وإنت بخير القلب، وراحة الروح، وأجمل أقداري.
+        </p>
+      </div>
+
+      <p class="twelve-small">12.12 — تاريخ صغير، بس الكلام اللي فيه إلك كبير. 🤍</p>
+    </div>
+
+    <button type="button" id="twelveBack" class="hidden">رجوع للأزرار ❤️</button>
+  </section>
+
   <!-- آخر حكي -->
   <section class="card hidden" id="lastCard">
     <h2>آخر حكي ❤️</h2>
@@ -379,6 +471,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
 <script>
 (() => {
   "use strict";
+
   const $ = id => document.getElementById(id);
 
   const normalizeDigits = value => value
@@ -386,14 +479,26 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
     .trim();
 
+  const panels = [
+    "mainMenu","welcome","counterCard","memories","videos",
+    "birthdayLetter","reassuranceCard","prideCard","morningCard",
+    "tiredCard","prayerCard","twelveCard","lastCard"
+  ];
+
+  function showPanel(id) {
+    panels.forEach(panel => $(panel).classList.add("hidden"));
+    $(id).classList.remove("hidden");
+    $(id).scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
   function unlock() {
     const entered = normalizeDigits($("password").value);
+
     if (entered === "03102026") {
       $("error").textContent = "";
       $("login").classList.add("hidden");
       $("content").classList.remove("hidden");
 
-      /* التعديل: بعد كلمة السر تظهر صفحة الزعل مباشرة */
       $("loveGate").classList.add("hidden");
       $("photoSurprise").classList.add("hidden");
       $("mainMenu").classList.add("hidden");
@@ -407,6 +512,7 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
   }
 
   $("unlockButton").addEventListener("click", unlock);
+
   $("password").addEventListener("keydown", e => {
     if (e.key === "Enter") unlock();
   });
@@ -428,16 +534,48 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     $("photoSurprise").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
-  /* زر المفاجأة القديم محفوظ، لكنه غير ظاهر في مسار الدخول الجديد */
   $("enterSite").addEventListener("click", () => {
     $("photoSurprise").classList.add("hidden");
-    $("mainMenu").classList.add("hidden");
     $("sadPage").classList.remove("hidden");
     $("sadPage").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
+  /* زر الانتقال من صفحة الزعل إلى كل المفاجآت */
+  $("goToMenu").addEventListener("click", () => {
+    $("sadPage").classList.add("hidden");
+    showPanel("mainMenu");
+  });
+
+  /* أزرار القائمة */
+  document.querySelectorAll("[data-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const target = button.getAttribute("data-open");
+      showPanel(target);
+    });
+  });
+
+  /* أزرار الرجوع */
+  document.querySelectorAll("[data-back]").forEach(button => {
+    button.addEventListener("click", () => {
+      showPanel("mainMenu");
+    });
+  });
+
+  /* عرض رسالة 12.12 */
+  $("startTwelve").addEventListener("click", () => {
+    $("twelveIntro").classList.add("hidden");
+    $("twelveMessage").classList.remove("hidden");
+    $("twelveBack").classList.remove("hidden");
+    $("twelveMessage").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  $("twelveBack").addEventListener("click", () => {
+    showPanel("mainMenu");
+  });
+
   /* لا تعمل الأغنيتان في نفس الوقت */
   const audioPlayers = document.querySelectorAll("audio");
+
   audioPlayers.forEach(player => {
     player.addEventListener("play", () => {
       audioPlayers.forEach(other => {
@@ -446,33 +584,12 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     });
   });
 
-  const panels = [
-    "mainMenu","welcome","counterCard","memories","videos",
-    "birthdayLetter","reassuranceCard","prideCard","morningCard",
-    "tiredCard","prayerCard","lastCard"
-  ];
-
-  document.querySelectorAll("[data-open]").forEach(button => {
-    button.addEventListener("click", () => {
-      panels.forEach(id => $(id).classList.add("hidden"));
-      const target = button.getAttribute("data-open");
-      $(target).classList.remove("hidden");
-      $(target).scrollIntoView({behavior:"smooth",block:"start"});
-    });
-  });
-
-  document.querySelectorAll("[data-back]").forEach(button => {
-    button.addEventListener("click", () => {
-      panels.forEach(id => $(id).classList.add("hidden"));
-      $("mainMenu").classList.remove("hidden");
-      $("mainMenu").scrollIntoView({behavior:"smooth",block:"start"});
-    });
-  });
-
+  /* عداد الأيام */
   const start = new Date(2026, 9, 3);
   const days = Math.max(0, Math.floor((new Date() - start) / 86400000));
   $("dayCounter").textContent = days + " يوم ❤️";
 
+  /* القلوب المتحركة */
   setInterval(() => {
     const heart = document.createElement("span");
     heart.className = "heart";
@@ -483,9 +600,11 @@ hr{border:0;border-top:1px solid #ffffff26;margin:22px 0}
     setTimeout(() => heart.remove(), 8000);
   }, 850);
 
+  /* إخفاء الصور التي لا يتوفر ملفها */
   document.querySelectorAll("img").forEach(img => {
     img.addEventListener("error", () => img.style.display = "none");
   });
+
 })();
 </script>
 
